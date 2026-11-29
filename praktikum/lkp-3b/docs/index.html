@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do List React - LKP 3B</title>
+  <style>
+    :root { --bg:#FBF3EA; --beige:#EBD2B6; --soft:#D2A67C; --coffee:#A8693F; --dark:#7A4A2B; --darker:#5E3620; --text:#4A2C1A; --white:#FFFCF8; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', 'Lucida Sans Unicode', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding: 28px 18px 60px; }
+    main { max-width: 900px; margin: 0 auto; }
+    h1 { font-family: Georgia, serif; color: var(--darker); font-size: clamp(1.6rem, 5vw, 2.2rem); }
+    h2 { font-family: Georgia, serif; color: var(--dark); margin: 30px 0 12px; }
+    .sub { color: var(--coffee); font-weight: 600; margin-bottom: 18px; }
+    .card { background: var(--white); border: 1px solid var(--beige); border-radius: 18px; padding: 16px 20px; box-shadow: 0 6px 18px rgba(122,74,43,.08); margin-bottom: 14px; }
+    .pohon { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .pohon .baris { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .pohon span { background: var(--beige); border-radius: 999px; padding: 6px 16px; font-weight: 700; font-size: .9rem; }
+    .pohon .akar { background: var(--dark); color: #fff; }
+    .pohon i { color: var(--coffee); font-style: normal; font-weight: 800; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--beige); font-size: .92rem; vertical-align: top; }
+    th { background: var(--beige); }
+    code { background: var(--beige); padding: 1px 7px; border-radius: 7px; font-size: .88rem; }
+    pre { background: #3F2A1E; color: #F8E7D3; padding: 14px 16px; border-radius: 12px; overflow-x: auto; font-size: .82rem; line-height: 1.5; }
+    .scroll { overflow-x: auto; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .grid .card { margin: 0; }
+    .grid h3 { font-family: Georgia, serif; color: var(--dark); font-size: 1.05rem; }
+    .grid p { font-size: .9rem; }
+    #frame { width: 100%; height: 640px; border: 1px solid var(--soft); border-radius: 16px; background: #fff; }
+    #belum { text-align: center; color: var(--coffee); padding: 22px; border: 2px dashed var(--soft); border-radius: 16px; }
+    .galeri { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+    figure { background: var(--white); border: 1px solid var(--beige); border-radius: 16px; overflow: hidden; }
+    figure img { display: block; width: 100%; height: 170px; object-fit: cover; object-position: top; background: var(--bg); }
+    .kosong { height: 170px; display: grid; place-items: center; text-align: center; padding: 14px; color: var(--coffee); font-size: .85rem; background: repeating-linear-gradient(45deg, var(--bg), var(--bg) 10px, #F6E9DB 10px, #F6E9DB 20px); }
+    figcaption { padding: 8px 14px; font-size: .88rem; font-weight: 600; }
+    .cat { margin-top: 24px; font-size: .88rem; color: var(--coffee); }
+  </style>
+</head>
+<body>
+<main>
+  <h1>To-Do List dengan React</h1>
+  <p class="sub">LKP 3B &middot; Pertemuan 5 &middot; Nadhiya Auliyah Ramadhani (240511160)</p>
+
+  <div class="card">
+    <p>Aplikasi To-Do List dari Pertemuan 4 dikonversi ke <b>React</b> (dibangun dengan <b>Vite</b>). Antarmuka dipecah menjadi komponen, data mengalir lewat <code>props</code>, dikelola dengan <code>useState</code>, dan disimpan ke <code>localStorage</code> dengan <code>useEffect</code> pada kunci <code>todos-react</code>.</p>
+  </div>
+
+  <h2>Struktur Komponen</h2>
+  <div class="card pohon">
+    <div class="baris"><span class="akar">App &nbsp;(state: todos)</span></div>
+    <i>&darr; props &amp; fungsi (onTambah, onHapus, onToggle)</i>
+    <div class="baris"><span>TodoForm</span><span>TodoStats</span><span>TodoList</span><span>Dekorasi</span></div>
+    <i>&darr;</i>
+    <div class="baris"><span>TodoItem (satu per tugas, key = id)</span></div>
+  </div>
+  <div class="card scroll"><table>
+    <tr><th>Komponen</th><th>Peran</th><th>Props</th><th>State lokal</th></tr>
+    <tr><td><code>App</code></td><td>Menyimpan <code>todos</code>, fungsi tambah/hapus/toggle, simpan ke localStorage</td><td>&ndash;</td><td><code>todos</code></td></tr>
+    <tr><td><code>TodoForm</code></td><td>Input tugas baru, validasi, pesan galat</td><td><code>onTambah</code></td><td><code>teks</code>, <code>galat</code>, <code>getar</code></td></tr>
+    <tr><td><code>TodoStats</code></td><td>Jumlah belum selesai, progress, persentase</td><td><code>todos</code></td><td>&ndash;</td></tr>
+    <tr><td><code>TodoList</code></td><td>Daftar, pesan kosong, pesan semua selesai</td><td><code>todos</code>, <code>onHapus</code>, <code>onToggle</code></td><td>&ndash;</td></tr>
+    <tr><td><code>TodoItem</code></td><td>Satu baris: checkbox, teks, tombol Hapus</td><td><code>todo</code>, <code>onHapus</code>, <code>onToggle</code></td><td><code>keluar</code></td></tr>
+    <tr><td><code>Dekorasi</code></td><td>Latar gelombang, lingkaran, tanaman (statis)</td><td>&ndash;</td><td>&ndash;</td></tr>
+  </table></div>
+
+  <h2>Konsep React yang Dipakai</h2>
+  <div class="grid">
+    <div class="card"><h3>useState</h3><p>Menyimpan <code>todos</code>; setiap perubahan memicu render ulang. Pembaruan memakai salinan baru (<code>[...prev]</code>, <code>filter</code>, <code>map</code>).</p></div>
+    <div class="card"><h3>useEffect + localStorage</h3><p>Menyimpan <code>todos</code> setiap kali berubah (<code>[todos]</code>). Data dibaca sebagai nilai awal state agar tidak tertimpa pada mode pengembangan (StrictMode).</p></div>
+    <div class="card"><h3>Props &amp; callback</h3><p>Data mengalir satu arah dari induk ke anak; anak mengubah data dengan memanggil fungsi dari induk.</p></div>
+    <div class="card"><h3>List &amp; key</h3><p><code>map()</code> menampilkan daftar, dengan <code>key={todo.id}</code> yang unik dan stabil.</p></div>
+  </div>
+
+  <h2>Cuplikan App.jsx</h2>
+  <div class="card"><pre>const KUNCI = "todos-react";
+
+export default function App() {
+  const [todos, setTodos] = useState(bacaTodos);   // nilai awal dari localStorage
+
+  useEffect(() => {
+    localStorage.setItem(KUNCI, JSON.stringify(todos));
+  }, [todos]);
+
+  const tambah = (teks) =>
+    setTodos((prev) => [...prev, { id: buatId(), teks, selesai: false }]);
+  const hapus = (id) =>
+    setTodos((prev) => prev.filter((t) => t.id !== id));
+  const toggle = (id) =>
+    setTodos((prev) => prev.map((t) => (t.id === id ? { ...t, selesai: !t.selesai } : t)));
+
+  return (
+    &lt;main className="app"&gt;
+      &lt;TodoForm onTambah={tambah} /&gt;
+      &lt;TodoStats todos={todos} /&gt;
+      &lt;TodoList todos={todos} onHapus={hapus} onToggle={toggle} /&gt;
+    &lt;/main&gt;
+  );
+}</pre></div>
+
+  <h2>Demo Langsung</h2>
+  <div class="card">
+    <p style="margin-bottom:10px">Demo menampilkan hasil build proyek (folder <code>dist</code>). Bila belum tampil, jalankan <code>npm run build -- --base=./</code> di folder <code>lkp-3b</code>, lalu <code>git add -f dist</code> dan push.</p>
+    <iframe id="frame" title="Demo To-Do List React" hidden></iframe>
+    <div id="belum">Hasil build belum ditemukan di <code>../dist/index.html</code>. Lihat petunjuk di atas.</div>
+  </div>
+
+  <h2>Bukti Pengujian</h2>
+  <div class="galeri" id="galeri"></div>
+
+  <h2>Menjalankan Proyek</h2>
+  <div class="card"><pre>cd praktikum/lkp-3b
+npm install
+npm run dev                  # http://localhost:5173
+npm run build -- --base=./   # hasil di dist/</pre></div>
+
+  <p class="cat">Halaman ini statis (GitHub Pages). Gambar pada "Bukti Pengujian" adalah screenshot asli yang diletakkan di folder <code>docs/img</code>.</p>
+</main>
+
+<script>
+  // Demo: tampilkan hasil build bila ada
+  fetch("../dist/index.html", { method: "HEAD" })
+    .then((r) => {
+      if (!r.ok) throw new Error("tidak ada");
+      const f = document.getElementById("frame");
+      f.src = "../dist/index.html"; f.hidden = false;
+      document.getElementById("belum").hidden = true;
+    })
+    .catch(() => { document.getElementById("belum").hidden = false; });
+
+  // Galeri bukti pengujian (screenshot asli di docs/img)
+  const bukti = [
+    ["terminal-dev.png", "npm run dev (localhost:5173)"],
+    ["tampilan-awal.png", "Tampilan awal"],
+    ["tambah-tugas.png", "Tiga tugas ditambahkan"],
+    ["validasi.png", "Validasi input kosong"],
+    ["selesai-progress.png", "Tugas selesai dan progress"],
+    ["localstorage.png", "localStorage (todos-react)"],
+    ["build.png", "Hasil npm run build"]
+  ];
+  bukti.forEach(([file, judul]) => {
+    const f = document.createElement("figure"), cap = document.createElement("figcaption");
+    cap.textContent = judul;
+    const img = new Image(); img.alt = judul; img.src = "img/" + file;
+    img.onerror = () => {
+      const k = document.createElement("div"); k.className = "kosong";
+      k.textContent = "Screenshot belum ditambahkan (docs/img/" + file + ")";
+      img.replaceWith(k);
+    };
+    f.append(img, cap); document.getElementById("galeri").append(f);
+  });
+</script>
+</body>
+</html>

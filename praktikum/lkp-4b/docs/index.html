@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>REST API + MongoDB - LKP 4B</title>
+  <style>
+    :root { --bg:#FBF3EA; --beige:#EBD2B6; --soft:#D2A67C; --coffee:#A8693F; --dark:#7A4A2B; --darker:#5E3620; --text:#4A2C1A; --white:#FFFCF8; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', 'Lucida Sans Unicode', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding: 28px 18px 60px; }
+    main { max-width: 900px; margin: 0 auto; }
+    h1 { font-family: Georgia, serif; color: var(--darker); font-size: clamp(1.6rem, 5vw, 2.2rem); }
+    h2 { font-family: Georgia, serif; color: var(--dark); margin: 30px 0 12px; }
+    .sub { color: var(--coffee); font-weight: 600; margin-bottom: 18px; }
+    .card { background: var(--white); border: 1px solid var(--beige); border-radius: 18px; padding: 16px 20px; box-shadow: 0 6px 18px rgba(122,74,43,.08); margin-bottom: 14px; }
+    .alur { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
+    .alur span { background: var(--beige); border-radius: 999px; padding: 6px 16px; font-weight: 700; font-size: .9rem; }
+    .alur i { color: var(--coffee); font-style: normal; font-weight: 800; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--beige); font-size: .92rem; vertical-align: middle; }
+    th { background: var(--beige); }
+    code { background: var(--beige); padding: 1px 7px; border-radius: 7px; font-size: .88rem; }
+    .m { display: inline-block; min-width: 64px; text-align: center; font-weight: 800; font-size: .75rem; color: #fff; padding: 2px 10px; border-radius: 999px; }
+    .GET { background: #8C8B5C; } .POST { background: var(--dark); } .PUT { background: var(--coffee); } .DELETE { background: #8A3B2E; }
+    .scroll { overflow-x: auto; }
+    /* Demo */
+    .api { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+    .api input, .tambah input { font: inherit; padding: 9px 14px; border: 1.5px solid var(--beige); border-radius: 999px; background: var(--bg); color: var(--text); min-width: 0; }
+    .api input { flex: 1; min-width: 200px; }
+    button { font: inherit; font-weight: 700; cursor: pointer; border: none; border-radius: 999px; padding: 9px 18px; background: var(--dark); color: #fff; transition: transform .15s, background .2s; }
+    button:hover { background: var(--darker); transform: translateY(-1px); }
+    button.kecil { padding: 5px 12px; font-size: .8rem; }
+    button.hapus { background: var(--darker); }
+    button.ghost { background: transparent; color: var(--dark); border: 1.5px solid var(--soft); }
+    #status { font-weight: 700; font-size: .9rem; padding: 4px 12px; border-radius: 999px; background: var(--beige); }
+    #status.ok { background: #DDE5C5; color: #4C5A22; } #status.gagal { background: #F2D5CF; color: #8A3B2E; }
+    .tambah { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+    .tambah input { flex: 1; min-width: 120px; }
+    #pesan { min-height: 22px; color: #8A3B2E; font-weight: 600; font-size: .9rem; }
+    td input { width: 120px; padding: 4px 10px; font: inherit; border: 1.5px solid var(--soft); border-radius: 10px; }
+    .kosong { text-align: center; color: var(--coffee); padding: 18px; }
+    /* Galeri */
+    .galeri { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+    figure { background: var(--white); border: 1px solid var(--beige); border-radius: 16px; overflow: hidden; }
+    figure img { display: block; width: 100%; height: 170px; object-fit: cover; object-position: top; background: var(--bg); }
+    .belum { height: 170px; display: grid; place-items: center; text-align: center; padding: 14px; color: var(--coffee); font-size: .85rem; background: repeating-linear-gradient(45deg, var(--bg), var(--bg) 10px, #F6E9DB 10px, #F6E9DB 20px); }
+    figcaption { padding: 8px 14px; font-size: .88rem; font-weight: 600; }
+    .cat { margin-top: 24px; font-size: .88rem; color: var(--coffee); }
+  </style>
+</head>
+<body>
+<main>
+  <h1>REST API dengan MongoDB Atlas</h1>
+  <p class="sub">LKP 4B &middot; Pertemuan 7 &middot; Nadhiya Auliyah Ramadhani (240511160)</p>
+
+  <div class="card">
+    <div class="alur"><span>Client (Postman / halaman ini)</span><i>&rarr;</i><span>Express + Router</span><i>&rarr;</i><span>Mongoose (Schema &amp; Model)</span><i>&rarr;</i><span>MongoDB Atlas</span></div>
+    <p style="margin-top:10px">Berbeda dengan LKP 4A, data kini disimpan di database sehingga <b>tetap ada</b> walaupun server dimulai ulang. Setiap dokumen mendapat <code>_id</code> otomatis serta <code>createdAt</code> dan <code>updatedAt</code>.</p>
+  </div>
+
+  <h2>Endpoint</h2>
+  <div class="card scroll"><table>
+    <tr><th>Method</th><th>Endpoint</th><th>Fungsi</th><th>Status</th></tr>
+    <tr><td><span class="m GET">GET</span></td><td><code>/api/items</code></td><td>Semua item (terbaru dulu) beserta <code>jumlah</code></td><td>200</td></tr>
+    <tr><td><span class="m GET">GET</span></td><td><code>/api/items/:id</code></td><td>Satu item</td><td>200 / 404 / 400</td></tr>
+    <tr><td><span class="m POST">POST</span></td><td><code>/api/items</code></td><td>Tambah item</td><td>201 / 400</td></tr>
+    <tr><td><span class="m PUT">PUT</span></td><td><code>/api/items/:id</code></td><td>Ubah item (divalidasi)</td><td>200 / 400 / 404</td></tr>
+    <tr><td><span class="m DELETE">DELETE</span></td><td><code>/api/items/:id</code></td><td>Hapus item</td><td>200 / 404 / 400</td></tr>
+  </table></div>
+
+  <h2>Schema Item</h2>
+  <div class="card scroll"><table>
+    <tr><th>Field</th><th>Tipe</th><th>Aturan</th></tr>
+    <tr><td><code>nama</code></td><td>String</td><td>Wajib (pesan: "Nama wajib diisi")</td></tr>
+    <tr><td><code>harga</code></td><td>Number</td><td>Wajib, minimal 0 (pesan: "Harga tidak boleh negatif")</td></tr>
+    <tr><td><code>kategori</code></td><td>String</td><td>Bawaan "umum"</td></tr>
+    <tr><td><code>createdAt</code>, <code>updatedAt</code></td><td>Date</td><td>Otomatis (<code>timestamps: true</code>)</td></tr>
+  </table></div>
+
+  <h2>Demo Langsung</h2>
+  <div class="card">
+    <p style="margin-bottom:10px">Panel ini memanggil API yang berjalan di komputer Anda (<code>npm run dev</code> di folder <code>lpk-4b</code>) atau di alamat hasil deploy. Bila server belum berjalan, status akan menampilkan <b>tidak terhubung</b>.</p>
+    <div class="api">
+      <input id="apiUrl" type="url" aria-label="Alamat API" value="http://localhost:3000">
+      <button id="btnMuat" type="button">Muat Data</button>
+      <span id="status">Belum dimuat</span>
+    </div>
+    <form class="tambah" id="formTambah" novalidate>
+      <input id="fNama" placeholder="Nama item" aria-label="Nama item">
+      <input id="fHarga" type="number" placeholder="Harga" aria-label="Harga" min="0">
+      <input id="fKategori" placeholder="Kategori (opsional)" aria-label="Kategori">
+      <button type="submit">Tambah</button>
+    </form>
+    <p id="pesan" role="alert"></p>
+    <div class="scroll"><table>
+      <thead><tr><th>Nama</th><th>Kategori</th><th>Harga</th><th>Dibuat</th><th>Aksi</th></tr></thead>
+      <tbody id="tbody"><tr><td colspan="5" class="kosong">Klik "Muat Data" untuk menampilkan isi database.</td></tr></tbody>
+    </table></div>
+  </div>
+
+  <h2>Bukti Pengujian</h2>
+  <div class="galeri" id="galeri"></div>
+
+  <p class="cat">Halaman ini statis (GitHub Pages). Server Express dan koneksi MongoDB berjalan di komputer lokal atau layanan hosting. Gambar pada "Bukti Pengujian" adalah screenshot asli yang diletakkan di folder <code>docs/img</code>.</p>
+</main>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  const rupiah = (n) => "Rp " + new Intl.NumberFormat("id-ID").format(n);
+  const tgl = (s) => new Date(s).toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" });
+
+  function status(teks, kelas) { const s = $("status"); s.textContent = teks; s.className = kelas || ""; }
+  function pesan(teks) { $("pesan").textContent = teks || ""; }
+  function base() { return $("apiUrl").value.trim().replace(/\/+$/, ""); }
+
+  async function panggil(method, path, body) {
+    const r = await fetch(base() + path, {
+      method,
+      headers: body ? { "Content-Type": "application/json" } : {},
+      body: body ? JSON.stringify(body) : undefined
+    });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.pesan || ("Status " + r.status));
+    return j;
+  }
+
+  function sel(teks) { const td = document.createElement("td"); td.textContent = teks; return td; }
+
+  function tampilkan(data) {
+    const tb = $("tbody"); tb.replaceChildren();
+    if (!data.length) {
+      const tr = document.createElement("tr"), td = sel("Belum ada data. Tambahkan item di atas.");
+      td.colSpan = 5; td.className = "kosong"; tr.append(td); tb.append(tr); return;
+    }
+    data.forEach((d) => {
+      const tr = document.createElement("tr");
+      const tdHarga = sel(rupiah(d.harga));
+      const aksi = document.createElement("td");
+
+      const ubah = document.createElement("button");
+      ubah.className = "kecil ghost"; ubah.textContent = "Ubah harga";
+      ubah.onclick = () => {
+        const inp = document.createElement("input"); inp.type = "number"; inp.min = "0"; inp.value = d.harga;
+        const ok = document.createElement("button"); ok.className = "kecil"; ok.textContent = "Simpan";
+        ok.onclick = async () => {
+          try { pesan(); await panggil("PUT", "/api/items/" + d._id, { harga: inp.value }); await muat(); }
+          catch (e) { pesan(e.message); }
+        };
+        tdHarga.replaceChildren(inp, " ", ok);
+      };
+
+      const hapus = document.createElement("button");
+      hapus.className = "kecil hapus"; hapus.textContent = "Hapus";
+      let siap = false;
+      hapus.onclick = async () => {
+        if (!siap) { siap = true; hapus.textContent = "Yakin?"; setTimeout(() => { siap = false; hapus.textContent = "Hapus"; }, 2500); return; }
+        try { pesan(); await panggil("DELETE", "/api/items/" + d._id); await muat(); }
+        catch (e) { pesan(e.message); }
+      };
+
+      aksi.append(ubah, " ", hapus);
+      tr.append(sel(d.nama), sel(d.kategori), tdHarga, sel(tgl(d.createdAt)), aksi);
+      tb.append(tr);
+    });
+  }
+
+  async function muat() {
+    try {
+      status("Memuat...");
+      const j = await panggil("GET", "/api/items");
+      tampilkan(j.data);
+      status("Terhubung · " + j.jumlah + " item", "ok");
+    } catch (e) {
+      tampilkan([]);
+      status(e instanceof TypeError ? "Tidak terhubung: server belum berjalan" : e.message, "gagal");
+    }
+  }
+
+  $("btnMuat").onclick = muat;
+  $("formTambah").onsubmit = async (e) => {
+    e.preventDefault(); pesan();
+    const body = { nama: $("fNama").value, harga: $("fHarga").value };
+    if ($("fKategori").value.trim()) body.kategori = $("fKategori").value.trim();
+    try {
+      await panggil("POST", "/api/items", body);
+      e.target.reset(); await muat();
+    } catch (err) { pesan(err instanceof TypeError ? "Server tidak dapat dijangkau." : err.message); }
+  };
+
+  // Galeri bukti pengujian (screenshot asli di docs/img)
+  const bukti = [
+    ["terminal-koneksi.png", "Koneksi MongoDB berhasil"],
+    ["postman-get-all.png", "GET semua item"],
+    ["postman-get-id.png", "GET berdasarkan id"],
+    ["postman-post.png", "POST tambah item (201)"],
+    ["postman-put.png", "PUT ubah item"],
+    ["postman-delete.png", "DELETE hapus item"],
+    ["atlas-collection.png", "Koleksi items di MongoDB Atlas"]
+  ];
+  bukti.forEach(([file, judul]) => {
+    const f = document.createElement("figure"), cap = document.createElement("figcaption");
+    cap.textContent = judul;
+    const img = new Image(); img.alt = judul; img.src = "img/" + file;
+    img.onerror = () => {
+      const k = document.createElement("div"); k.className = "belum";
+      k.textContent = "Screenshot belum ditambahkan (docs/img/" + file + ")";
+      img.replaceWith(k);
+    };
+    f.append(img, cap); $("galeri").append(f);
+  });
+</script>
+</body>
+</html>

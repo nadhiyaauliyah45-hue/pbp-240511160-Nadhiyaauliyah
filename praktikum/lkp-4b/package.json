@@ -1,0 +1,25 @@
+{
+  "name": "lpk-4b",
+  "version": "1.0.0",
+  "description": "REST API Express + MongoDB Atlas (LKP 4B)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": [],
+  "author": "Nadhiya Auliyah Ramadhani (240511160)",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^16.6.1",
+    "express": "^5.3.0",
+    "mongoose": "^8.24.11"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  },
+  "directories": {
+    "doc": "docs"
+  },
+  "type": "commonjs"
+}

@@ -1,0 +1,43 @@
+### Uji API dengan ekstensi "REST Client" di VS Code (klik "Send Request" di atas tiap baris)
+@host = http://localhost:3000
+# Ganti nilai id di bawah dengan _id asli dari respons GET semua / POST
+@id = GANTI_DENGAN_ID_ASLI
+
+### POST (tambah)
+POST {{host}}/api/items
+Content-Type: application/json
+
+{ "nama": "Laptop", "harga": 8000000 }
+
+### POST dengan kategori
+POST {{host}}/api/items
+Content-Type: application/json
+
+{ "nama": "Mouse", "harga": 150000, "kategori": "aksesoris" }
+
+### GET semua
+GET {{host}}/api/items
+
+### GET by id
+GET {{host}}/api/items/{{id}}
+
+### PUT (ubah)
+PUT {{host}}/api/items/{{id}}
+Content-Type: application/json
+
+{ "harga": 7500000 }
+
+### DELETE (hapus)
+DELETE {{host}}/api/items/{{id}}
+
+### Validasi: harga negatif -> 400
+POST {{host}}/api/items
+Content-Type: application/json
+
+{ "nama": "Tes", "harga": -5 }
+
+### ID tidak valid -> 400
+GET {{host}}/api/items/123
+
+### ID valid tetapi tidak ada -> 404
+GET {{host}}/api/items/000000000000000000000000
