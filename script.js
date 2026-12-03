@@ -1,3 +1,6 @@
+/* ====== KONFIGURASI ======
+   Tempel link folder Google Drive Anda di driveUrl (di antara tanda kutip).
+   Folder harus dibagikan: Anyone with the link -> Viewer. */
 const CONFIG = Object.freeze({
   driveUrl: "https://drive.google.com/drive/folders/14ZEuOfxmCde2Ig2tZ46CC3XpA6bx93Oj?usp=drive_link",
   siteTitle: "PBP Assignment Collection",
@@ -23,7 +26,7 @@ const DESCS = {
   7: "Integrasi REST API dengan MongoDB Atlas (Mongoose): data permanen, validasi schema, dan error handling. Halaman ini berisi dokumentasi, demo, dan bukti pengujian.",
   8: "UTS: aplikasi web full-stack NADFLIX (React + Express + MongoDB Atlas). Halaman ini menampilkan link aplikasi yang sudah di-deploy ke Vercel dan hasil praktikum."
 };
-const PATHS = { 1: "praktikum/pertemuan-1/hello.html", 2: "praktikum/lkp-2a/index.html", 3: "praktikum/lkp-2b/index.html", 4: "praktikum/lkp-3a/index.html", 5: "praktikum/lkp-3b/docs/index.html", 6: "praktikum/lkp-4a/docs/index.html", 7: "praktikum/lkp-4b/docs/index.html" }; 8: "praktikum/UTS/index.html" };
+const PATHS = { 1: "praktikum/pertemuan-1/hello.html", 2: "praktikum/pertemuan-2/index.html", 3: "praktikum/pertemuan-3/index.html", 4: "praktikum/pertemuan-4/index.html", 5: "praktikum/lkp-3b/docs/index.html", 6: "praktikum/lkp-4a/docs/index.html", 7: "praktikum/lkp-4b/docs/index.html", 8: "praktikum/pertemuan-8/index.html" };
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
