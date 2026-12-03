@@ -23,7 +23,7 @@ const DESCS = {
   7: "Integrasi REST API dengan MongoDB Atlas (Mongoose): data permanen, validasi schema, dan error handling. Halaman ini berisi dokumentasi, demo, dan bukti pengujian.",
   8: "UTS: aplikasi web full-stack NADFLIX (React + Express + MongoDB Atlas). Halaman ini menampilkan link aplikasi yang sudah di-deploy ke Vercel dan hasil praktikum."
 };
-const PATHS = { 1: "praktikum/pertemuan-1/hello.html", 2: "praktikum/lkp-2a/index.html", 3: "praktikum/lkp-2b/index.html", 4: "praktikum/lkp-3a/index.html", 5: "praktikum/lkp-3b/docs/index.html", 6: "praktikum/lkp-4a/docs/index.html", 7: "praktikum/lkp-4b/docs/index.html" }; 8: "praktikum/pertemuan-8/index.html" };
+const PATHS = { 1: "praktikum/pertemuan-1/hello.html", 2: "praktikum/lkp-2a/index.html", 3: "praktikum/lkp-2b/index.html", 4: "praktikum/lkp-3a/index.html", 5: "praktikum/lkp-3b/docs/index.html", 6: "praktikum/lkp-4a/docs/index.html", 7: "praktikum/lkp-4b/docs/index.html" }; 8: "praktikum/UTS/index.html" };
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
