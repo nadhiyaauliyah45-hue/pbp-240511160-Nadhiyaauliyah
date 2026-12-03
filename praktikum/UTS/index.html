@@ -15,10 +15,14 @@
 
     .link { text-align: center; background: var(--white); border: 1px solid var(--beige); border-radius: 24px; padding: 30px 20px; box-shadow: 0 8px 22px rgba(122,74,43,.10); }
     .link p { color: var(--coffee); font-weight: 600; margin-bottom: 14px; }
-    .tombol { display: inline-block; text-decoration: none; background: var(--dark); color: #fff; font-weight: 800; padding: 13px 30px; border-radius: 999px; transition: transform .2s, background .2s, box-shadow .2s; }
-    .tombol:hover { background: var(--darker); transform: translateY(-2px); box-shadow: 0 10px 22px rgba(94,54,32,.28); }
-    .tombol.mati { background: var(--soft); pointer-events: none; }
-    .url { display: block; margin-top: 12px; font-family: Consolas, monospace; font-size: .85rem; color: var(--dark); overflow-wrap: anywhere; }
+    .aksi { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .tombol { display: inline-block; text-decoration: none; background: var(--dark); color: #fff; font-weight: 800; padding: 13px 30px; border: 2px solid var(--dark); border-radius: 999px; transition: transform .2s, background .2s, color .2s, box-shadow .2s; }
+    .tombol:hover { background: var(--darker); border-color: var(--darker); transform: translateY(-2px); box-shadow: 0 10px 22px rgba(94,54,32,.28); }
+    .tombol.sekunder { background: transparent; color: var(--dark); }
+    .tombol.sekunder:hover { background: var(--dark); color: #fff; }
+    .tombol.mati { background: var(--soft); border-color: var(--soft); color: #fff; pointer-events: none; }
+    .tombol.sekunder.mati { background: transparent; color: var(--soft); }
+    .url { display: block; margin-top: 10px; font-family: Consolas, monospace; font-size: .85rem; color: var(--dark); overflow-wrap: anywhere; }
     .peringatan { margin-top: 12px; color: #8A3B2E; font-weight: 700; font-size: .9rem; }
 
     .galeri { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px; }
@@ -35,11 +39,16 @@
   <h1>UTS &middot; NADFLIX</h1>
   <p class="sub">Pertemuan 8 &middot; Nadhiya Auliyah Ramadhani (240511160)</p>
 
-  <section class="link" aria-label="Link aplikasi">
+  <section class="link" aria-label="Link aplikasi dan video demo">
     <p>Aplikasi sudah dapat dibuka secara online:</p>
-    <a id="btn" class="tombol" href="#" target="_blank" rel="noopener noreferrer">Buka Aplikasi NADFLIX</a>
+    <div class="aksi">
+      <a id="btn" class="tombol" href="#" target="_blank" rel="noopener noreferrer">Buka Aplikasi NADFLIX</a>
+      <a id="btnYt" class="tombol sekunder" href="#" target="_blank" rel="noopener noreferrer">Tonton Video Demo</a>
+    </div>
     <span id="url" class="url"></span>
+    <span id="urlYt" class="url"></span>
     <p id="peringatan" class="peringatan" hidden>Link Vercel belum diisi. Ubah nilai URL_VERCEL pada berkas ini.</p>
+    <p id="peringatanYt" class="peringatan" hidden>Link video YouTube belum diisi. Ubah nilai URL_YOUTUBE pada berkas ini.</p>
   </section>
 
   <h2>Hasil Praktikum</h2>
@@ -47,19 +56,25 @@
 </main>
 
 <script>
-  // ====== PENGATURAN: tempel link Vercel Anda di sini ======
+  // ====== PENGATURAN: tempel link Anda di sini ======
   const URL_VERCEL = "https://nadflix.vercel.app/";
+  const URL_YOUTUBE = "https://www.youtube.com/watch?v=ISI-LINK-YOUTUBE-ANDA";
 
-  const btn = document.getElementById("btn");
-  const belumDiisi = URL_VERCEL.includes("ISI-LINK");
-  if (belumDiisi) {
-    btn.classList.add("mati");
-    btn.removeAttribute("href");
-    document.getElementById("peringatan").hidden = false;
-  } else {
-    btn.href = URL_VERCEL;
-    document.getElementById("url").textContent = URL_VERCEL;
+  // Mengaktifkan tombol bila link sudah diisi dan berawalan http(s)
+  function aturTombol(idTombol, idUrl, idPeringatan, alamat) {
+    const tombol = document.getElementById(idTombol);
+    const valid = /^https?:\/\//i.test(alamat) && !alamat.includes("ISI-LINK");
+    if (valid) {
+      tombol.href = alamat;
+      document.getElementById(idUrl).textContent = alamat;
+    } else {
+      tombol.classList.add("mati");
+      tombol.removeAttribute("href");
+      document.getElementById(idPeringatan).hidden = false;
+    }
   }
+  aturTombol("btn", "url", "peringatan", URL_VERCEL);
+  aturTombol("btnYt", "urlYt", "peringatanYt", URL_YOUTUBE);
 
   // ====== HASIL PRAKTIKUM: screenshot asli di folder img/ ======
   const hasil = [
