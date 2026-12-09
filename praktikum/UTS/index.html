@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>UTS - NADFLIX</title>
+  <title>UTS - SYNORA ACADEMIC</title>
 
   <style>
     :root {
@@ -201,7 +200,8 @@
 <body>
 <main>
 
-  <h1>UTS &middot; NADFLIX</h1>
+  <h1>UTS &middot; SYNORA ACADEMIC</h1>
+
   <p class="sub">
     Pertemuan 8 &middot; Nadhiya Auliyah Ramadhani (240511160)
   </p>
@@ -213,15 +213,15 @@
 
     <div class="aksi">
 
-      <!-- Ikon Website NADFLIX -->
+      <!-- Ikon Website Synora Academic -->
       <a
         id="btn"
         class="ikon-link"
         href="#"
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Buka aplikasi NADFLIX"
-        title="Buka aplikasi NADFLIX"
+        aria-label="Buka aplikasi Synora Academic"
+        title="Buka aplikasi Synora Academic"
       >
         <svg viewBox="0 0 24 24">
           <rect x="3" y="4" width="18" height="13" rx="2"/>
@@ -239,7 +239,7 @@
         href="#"
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Tonton video demo NADFLIX"
+        aria-label="Tonton video demo Synora Academic"
         title="Tonton video demo"
       >
         <svg viewBox="0 0 24 24">
@@ -268,6 +268,7 @@
 </main>
 
 <script>
+
   // ===== LINK APLIKASI DAN VIDEO =====
 
   const URL_VERCEL = "https://synora-academic-mern.vercel.app/";
@@ -293,37 +294,37 @@
   aturTombol("btnYt", "peringatanYt", URL_YOUTUBE);
 
 
-  // ===== HASIL PRAKTIKUM =====
+  // ===== HASIL PRAKTIKUM UTS SYNORA ACADEMIC =====
 
   const hasil = [
-    ["beranda.png", "Beranda"],
-    ["katalog.png", "Katalog dan filter"],
-    ["detail-film.png", "Detail film dan tempat menonton"],
-    ["login.png", "Login dan daftar"],
-    ["admin-daftar.png", "Admin: daftar film (Read)"],
-    ["admin-tambah.png", "Admin: tambah film (Create)"],
-    ["admin-ubah.png", "Admin: ubah film (Update)"],
-    ["admin-hapus.png", "Admin: hapus film (Delete)"],
-    ["tampilan-mobile.png", "Tampilan mobile (responsif)"],
-    ["vercel.png", "Deployment di Vercel"]
+    ["beranda.png", "Halaman Beranda"],
+    ["login.png", "Halaman Login"],
+    ["dashboard.png", "Halaman Dashboard"],
+    ["absensi.png", "Halaman Absensi"],
+    ["mata-kuliah.png", "Halaman Mata Kuliah"],
+    ["crud-tambah.png", "Implementasi CRUD - Create"],
+    ["crud-tampil.png", "Implementasi CRUD - Read"],
+    ["crud-ubah.png", "Implementasi CRUD - Update"],
+    ["crud-hapus.png", "Implementasi CRUD - Delete"],
+    ["class-spin.png", "Halaman Class Spin"],
+    ["mobile.png", "Tampilan Mobile"],
+    ["pengujian-api.png", "Contoh Pengujian API"]
   ];
 
   const galeri = document.getElementById("galeri");
 
-  hasil.forEach(([file, judul]) => {
+  hasil.forEach(([file, judul], index) => {
 
     const f = document.createElement("figure");
     const cap = document.createElement("figcaption");
-
-    cap.textContent = judul;
-
     const a = document.createElement("a");
+    const img = new Image();
+
+    cap.textContent = `Gambar ${index + 1}. ${judul}`;
 
     a.href = "img/" + file;
     a.target = "_blank";
     a.rel = "noopener";
-
-    const img = new Image();
 
     img.alt = judul;
     img.src = "img/" + file;
@@ -343,6 +344,7 @@
     galeri.append(f);
 
   });
+
 </script>
 
 </body>
