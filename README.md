@@ -72,10 +72,11 @@ pbp-assignment/
     ├── pertemuan-1/   # Hello World 3 platform + analisis platform
     ├── lkp-2a/        # Halaman profil HTML5 & CSS
     ├── lkp-2b/        # Halaman profil responsif (media queries)
-    ├── lkp-3a/   # To-Do List (JavaScript, DOM, localStorage)
+    ├── lkp-3a/        # To-Do List (JavaScript, DOM, localStorage)
     ├── lkp-3b/        # To-Do List React (kode sumber + dist/ hasil build)
     ├── lkp-4a/        # REST API Express (server.js + docs/)
-    └── lkp-4b/        # REST API + MongoDB Atlas (server.js, models/, routes/, docs/)
+    ├── lkp-4b/        # REST API + MongoDB Atlas (server.js, models/, routes/, docs/)
+    └── lkp-5a/        # Aplikasi desktop JavaFX (pom.xml, src/, docs/)
 ```
 
 ## 🚀 Cara Menjalankan
@@ -118,7 +119,9 @@ pbp-assignment/
 | 5 | React Fundamentals: To-Do List React | ✅ Tersedia |
 | 6 | Back-End dengan Express.js: REST API (LKP 4A) | ✅ Tersedia |
 | 7 | Integrasi Database MongoDB (LKP 4B) | ✅ Tersedia |
-| 8–16 | Menyusul | ⏳ Belum tersedia |
+| 8 | UTS: Proyek Web Full-Stack | ✅ Tersedia |
+| 9 | Event-Driven Programming & JavaFX (LKP 5A) | ✅ Tersedia |
+| 10–16 | Menyusul | ⏳ Belum tersedia |
 
 ## 📝 Catatan
 
