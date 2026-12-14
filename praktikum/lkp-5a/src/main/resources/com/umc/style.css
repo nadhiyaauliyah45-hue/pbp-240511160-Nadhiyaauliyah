@@ -1,0 +1,102 @@
+/* Tema Brown Pastel - font Lucida */
+.root {
+    -fx-font-family: "Lucida Sans Unicode", "Lucida Grande", "Lucida Sans", "Lucida Console";
+    -fx-font-size: 14px;
+    -fx-background-color: linear-gradient(to bottom right, #EFE1D1, #D8BFA4);
+}
+
+/* Kartu utama */
+.card {
+    -fx-background-color: #FBF5EC;
+    -fx-background-radius: 28 28 28 6;
+    -fx-border-color: #C9A98A;
+    -fx-border-width: 2;
+    -fx-border-style: dashed;
+    -fx-border-radius: 28 28 28 6;
+    -fx-border-insets: 8;
+    -fx-padding: 28 30 28 30;
+    -fx-effect: dropshadow(gaussian, rgba(107,79,58,0.35), 22, 0.1, 0, 8);
+}
+
+.badge {
+    -fx-background-color: #C9A689;
+    -fx-text-fill: #FFF8EE;
+    -fx-background-radius: 20;
+    -fx-padding: 3 14 3 14;
+    -fx-font-size: 11px;
+}
+
+.judul {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #6B4F3A;
+}
+
+.subjudul {
+    -fx-font-size: 12px;
+    -fx-font-style: italic;
+    -fx-text-fill: #A58468;
+}
+
+.label {
+    -fx-text-fill: #7A5C45;
+}
+
+.garis {
+    -fx-background-color: #E3CFB8;
+    -fx-pref-height: 2;
+    -fx-max-height: 2;
+    -fx-max-width: 160;
+}
+
+.text-field {
+    -fx-background-color: #F3E7D8;
+    -fx-background-radius: 18;
+    -fx-border-color: #D4B79A;
+    -fx-border-radius: 18;
+    -fx-text-fill: #5A4130;
+    -fx-prompt-text-fill: #B9A18B;
+    -fx-padding: 9 16 9 16;
+    -fx-alignment: center;
+}
+
+.text-field:focused {
+    -fx-background-color: #FFF9F0;
+    -fx-border-color: #B08968;
+    -fx-effect: dropshadow(gaussian, rgba(176,137,104,0.55), 10, 0.2, 0, 0);
+}
+
+.button {
+    -fx-background-color: linear-gradient(to bottom, #D2B196, #B68D6D);
+    -fx-text-fill: #FFF8EE;
+    -fx-font-weight: bold;
+    -fx-background-radius: 22 22 22 4;
+    -fx-padding: 10 34 10 34;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(107,79,58,0.30), 8, 0.1, 0, 3);
+}
+
+.button:hover {
+    -fx-background-color: linear-gradient(to bottom, #DEC0A6, #C09877);
+    -fx-effect: dropshadow(gaussian, rgba(107,79,58,0.45), 12, 0.15, 0, 5);
+}
+
+.button:pressed {
+    -fx-background-color: #A67C5B;
+}
+
+.hasil {
+    -fx-font-size: 15px;
+    -fx-text-fill: #8A5A3C;
+    -fx-wrap-text: true;
+    -fx-text-alignment: center;
+}
+
+.hasil-error {
+    -fx-text-fill: #B5543F;
+}
+
+.footer {
+    -fx-font-size: 10px;
+    -fx-text-fill: #B9A18B;
+}

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dokumentasi Aplikasi JavaFX - LKP 5A</title>
+  <style>
+    :root { --bg:#FBF3EA; --beige:#EBD2B6; --soft:#D2A67C; --coffee:#A8693F; --dark:#7A4A2B; --darker:#5E3620; --text:#4A2C1A; --white:#FFFCF8; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding: 28px 18px 60px; }
+    main { max-width: 860px; margin: 0 auto; }
+    h1 { font-family: Georgia, serif; color: var(--darker); font-size: clamp(1.6rem, 5vw, 2.2rem); }
+    .sub { color: var(--coffee); font-weight: 600; margin-bottom: 18px; }
+    .info { background: var(--white); border: 1px solid var(--beige); border-radius: 18px; padding: 16px 20px; margin-bottom: 22px; box-shadow: 0 6px 18px rgba(122,74,43,.08); }
+    .info code, p code, td code { background: var(--beige); padding: 2px 8px; border-radius: 8px; font-size: .88em; }
+    h2 { font-family: Georgia, serif; color: var(--dark); margin: 28px 0 12px; }
+    pre { background: #3F2A1E; color: #F8E7D3; padding: 12px 14px; border-radius: 12px; overflow-x: auto; font-size: .85rem; margin-top: 8px; }
+    table { width: 100%; border-collapse: collapse; background: var(--white); border-radius: 14px; overflow: hidden; }
+    th, td { padding: 9px 14px; text-align: left; border-bottom: 1px solid var(--beige); font-size: .92rem; vertical-align: top; }
+    th { background: var(--beige); }
+    .cat { margin-top: 24px; font-size: .88rem; color: var(--coffee); }
+
+    /* ===== Replika tampilan aplikasi JavaFX (mengikuti style.css) ===== */
+    .stage { background: var(--white); border: 1px solid var(--beige); border-radius: 18px; padding: 16px; box-shadow: 0 6px 18px rgba(122,74,43,.08); }
+    .winbar { display: flex; align-items: center; gap: 6px; font-size: .8rem; color: var(--coffee); padding: 0 4px 10px; }
+    .winbar i { width: 10px; height: 10px; border-radius: 50%; background: var(--soft); display: inline-block; }
+    .winbar span { margin-left: 8px; font-weight: 700; }
+    .jfx { display: flex; align-items: center; justify-content: center; padding: 24px; min-height: 520px; border-radius: 10px;
+           background: linear-gradient(to bottom right, #EFE1D1, #D8BFA4); }
+    .card { width: 100%; max-width: 360px; background: #FBF5EC; border-radius: 28px 28px 28px 6px; padding: 28px 30px; position: relative;
+            box-shadow: 0 8px 22px rgba(107,79,58,.35); display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+    .card::before { content: ""; position: absolute; inset: 8px; border: 2px dashed #C9A98A; border-radius: 28px 28px 28px 6px; pointer-events: none; }
+    .badge { background: #C9A689; color: #FFF8EE; border-radius: 20px; padding: 3px 14px; font-size: 11px; }
+    .judul { font-size: 26px; font-weight: bold; color: #6B4F3A; line-height: 1.2; }
+    .subjudul { font-size: 12px; font-style: italic; color: #A58468; }
+    .garis { width: 160px; height: 2px; background: #E3CFB8; }
+    .lbl { color: #7A5C45; font-size: 14px; }
+    .jfx input { width: 260px; max-width: 100%; background: #F3E7D8; border: 1px solid #D4B79A; border-radius: 18px; padding: 9px 16px; text-align: center;
+                 color: #5A4130; font: inherit; font-size: 14px; outline: none; transition: box-shadow .15s, background .15s, border-color .15s; }
+    .jfx input::placeholder { color: #B9A18B; }
+    .jfx input:focus { background: #FFF9F0; border-color: #B08968; box-shadow: 0 0 10px rgba(176,137,104,.55); }
+    .jfx button { background: linear-gradient(to bottom, #D2B196, #B68D6D); color: #FFF8EE; font: inherit; font-weight: bold; font-size: 14px; border: 0;
+                  border-radius: 22px 22px 22px 4px; padding: 10px 34px; cursor: pointer; box-shadow: 0 3px 8px rgba(107,79,58,.30); transition: transform .12s, box-shadow .15s; }
+    .jfx button:hover { background: linear-gradient(to bottom, #DEC0A6, #C09877); box-shadow: 0 5px 12px rgba(107,79,58,.45); }
+    .jfx button:active { background: #A67C5B; transform: scale(.92); }
+    .hasil { min-height: 48px; max-width: 300px; font-size: 15px; color: #8A5A3C; }
+    .hasil.error { color: #B5543F; }
+    .hasil.show { animation: fade .45s ease; }
+    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+    .footer { font-size: 10px; color: #B9A18B; }
+    .note { margin-top: 10px; font-size: .85rem; color: var(--coffee); }
+
+    /* ===== Tangkapan layar ===== */
+    .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+    figure { background: var(--white); border: 1px solid var(--beige); border-radius: 18px; padding: 12px; box-shadow: 0 6px 18px rgba(122,74,43,.08); }
+    figure img { width: 100%; border-radius: 10px; display: block; }
+    figcaption { margin-top: 8px; font-size: .85rem; color: var(--coffee); font-weight: 700; text-align: center; }
+    .kosong { border: 2px dashed var(--soft); border-radius: 10px; padding: 34px 12px; text-align: center; color: var(--coffee); font-size: .85rem; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Aplikasi JavaFX &ldquo;Halo, JavaFX!&rdquo;</h1>
+  <p class="sub">LKP 5A &middot; Pertemuan 9 &middot; Nadhiya Auliyah Ramadhani (240511160)</p>
+
+  <div class="info">
+    Ini adalah aplikasi <b>desktop</b> JavaFX, jalankan di komputer lokal dengan <code>mvn clean javafx:run</code> pada folder <code>praktikum/lkp-5a</code> (butuh JDK 21 dan Maven).
+    GitHub Pages hanya menampilkan halaman statis, sehingga halaman ini berisi dokumentasi, replika tampilan, dan tangkapan layar hasil praktikum.
+  </div>
+
+  <h2>Pratinjau Tampilan</h2>
+  <div class="stage">
+    <div class="winbar"><i></i><i></i><i></i><span>Halo JavaFX</span></div>
+    <div class="jfx">
+      <div class="card">
+        <span class="badge">~ selamat datang ~</span>
+        <div class="judul">&#9749; Aplikasi Sapaan</div>
+        <div class="subjudul">secangkir sapa hangat untukmu</div>
+        <div class="garis"></div>
+        <label class="lbl" for="nama">Masukkan nama Anda:</label>
+        <input id="nama" type="text" placeholder="Contoh: Budi" autocomplete="off">
+        <button id="sapa" type="button">Sapa!</button>
+        <div class="hasil" id="hasil" role="status" aria-live="polite"></div>
+        <div class="footer">dibuat dengan JavaFX &bull; brown pastel</div>
+      </div>
+    </div>
+  </div>
+  <p class="note">Replika HTML dengan warna, font, dan logika yang sama dengan <code>MainApp.java</code> dan <code>style.css</code>. Coba klik &ldquo;Sapa!&rdquo; dengan kolom kosong, lalu isi nama.</p>
+
+  <h2>Tangkapan Layar Aplikasi Asli</h2>
+  <div class="shots">
+    <figure><img src="img/tampilan-awal.png" alt="Tampilan awal aplikasi" onerror="gagal(this)"><figcaption>Tampilan awal</figcaption></figure>
+    <figure><img src="img/nama-kosong.png" alt="Hasil saat nama kosong" onerror="gagal(this)"><figcaption>Nama kosong</figcaption></figure>
+    <figure><img src="img/nama-valid.png" alt="Hasil saat nama valid" onerror="gagal(this)"><figcaption>Nama valid</figcaption></figure>
+  </div>
+  <p class="note">Simpan tangkapan layar di <code>docs/img/</code> dengan nama <code>tampilan-awal.png</code>, <code>nama-kosong.png</code>, dan <code>nama-valid.png</code>; gambar akan tampil otomatis.</p>
+
+  <h2>Skenario Pengujian</h2>
+  <table>
+    <tr><th>No</th><th>Skenario</th><th>Masukan</th><th>Hasil</th></tr>
+    <tr><td>1</td><td>Nama kosong</td><td>(kosong)</td><td>&ldquo;Nama tidak boleh kosong!&rdquo; (warna terakota)</td></tr>
+    <tr><td>2</td><td>Nama valid</td><td>Budi</td><td>&ldquo;Halo, Budi! Selamat datang di JavaFX.&rdquo;</td></tr>
+    <tr><td>3</td><td>Hanya spasi</td><td>(spasi)</td><td>Dianggap kosong karena <code>trim()</code></td></tr>
+    <tr><td>4</td><td>Valid setelah galat</td><td>Budi</td><td>Warna pesan kembali normal</td></tr>
+  </table>
+
+  <h2>Struktur Aplikasi</h2>
+  <table>
+    <tr><th>Berkas</th><th>Fungsi</th></tr>
+    <tr><td><code>pom.xml</code></td><td>Dependensi <code>javafx-controls</code> 21 dan <code>javafx-maven-plugin</code></td></tr>
+    <tr><td><code>MainApp.java</code></td><td>Stage, Scene, komponen UI, layout VBox/StackPane, dan event handler tombol</td></tr>
+    <tr><td><code>style.css</code></td><td>Tema brown pastel, font Lucida, dan efek hover/fokus</td></tr>
+  </table>
+
+  <h2>Cara Menjalankan</h2>
+  <pre>cd praktikum/lkp-5a
+mvn clean javafx:run</pre>
+
+  <p class="cat">Replika pada halaman ini disusun dari logika kode pada <code>MainApp.java</code>. Hasil pengujian yang sebenarnya didokumentasikan pada laporan praktikum.</p>
+</main>
+<script>
+  function gagal(img) {
+    var d = document.createElement('div');
+    d.className = 'kosong';
+    d.textContent = 'Tangkapan layar belum ditambahkan';
+    img.replaceWith(d);
+  }
+  (function () {
+    var nama = document.getElementById('nama'), hasil = document.getElementById('hasil'), btn = document.getElementById('sapa');
+    function sapa() {
+      var v = nama.value.trim();
+      hasil.classList.remove('error', 'show');
+      void hasil.offsetWidth; // ulangi animasi fade-in
+      if (v === '') { hasil.textContent = 'Nama tidak boleh kosong!'; hasil.classList.add('error'); }
+      else { hasil.textContent = 'Halo, ' + v + '! Selamat datang di JavaFX.'; }
+      hasil.classList.add('show');
+    }
+    btn.addEventListener('click', sapa);
+    nama.addEventListener('keydown', function (e) { if (e.key === 'Enter') sapa(); });
+  })();
+</script>
+</body>
+</html>
