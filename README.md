@@ -76,7 +76,8 @@ pbp-assignment/
     ├── lkp-3b/        # To-Do List React (kode sumber + dist/ hasil build)
     ├── lkp-4a/        # REST API Express (server.js + docs/)
     ├── lkp-4b/        # REST API + MongoDB Atlas (server.js, models/, routes/, docs/)
-    └── lkp-5a/        # Aplikasi desktop JavaFX (pom.xml, src/, docs/)
+    ├── lkp-5a/        # Aplikasi desktop JavaFX (pom.xml, src/, docs/)
+    └── lkp-5b/        # Kalkulator JavaFX (pom.xml, src/, docs/)
 ```
 
 ## 🚀 Cara Menjalankan
@@ -121,7 +122,8 @@ pbp-assignment/
 | 7 | Integrasi Database MongoDB (LKP 4B) | ✅ Tersedia |
 | 8 | UTS: Proyek Web Full-Stack | ✅ Tersedia |
 | 9 | Event-Driven Programming & JavaFX (LKP 5A) | ✅ Tersedia |
-| 10–16 | Menyusul | ⏳ Belum tersedia |
+| 10 | Event Handling Lanjutan: Kalkulator JavaFX (LKP 5B) | ✅ Tersedia |
+| 11–16 | Menyusul | ⏳ Belum tersedia |
 
 ## 📝 Catatan
 

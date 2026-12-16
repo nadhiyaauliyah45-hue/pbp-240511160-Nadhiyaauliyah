@@ -45,7 +45,7 @@ public class MainApp extends Application {
         hasil.setMaxWidth(300);
         hasil.setMinHeight(48);
 
-        Label footer = new Label("dibuat dengan JavaFX • brown pastel");
+        Label footer = new Label("dibuat dengan JavaFX • 240511160");
         footer.getStyleClass().add("footer");
 
         // Event handler (logika tidak berubah)

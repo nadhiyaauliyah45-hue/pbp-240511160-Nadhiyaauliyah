@@ -4,7 +4,7 @@ const CONFIG = Object.freeze({
   tagline: "My Practice, My Progress, My Portfolio.",
   photo: "assets/images/profile.jpg" // foto profil tetap: letakkan file di folder ini
 });
-const KEY = { profile: "pbp_profile_v1", works: "pbp_works_v8", settings: "pbp_settings_v1" };
+const KEY = { profile: "pbp_profile_v1", works: "pbp_works_v9", settings: "pbp_settings_v1" };
 
 const DEFAULT_PROFILE = {
   nama: "Nadhiya Auliyah Ramadhani", nim: "240511160", prodi: "S1 Teknik Informatika",
@@ -22,9 +22,10 @@ const DESCS = {
   6: "REST API sederhana dengan Express.js: endpoint CRUD, validasi, dan status code. Server dijalankan lokal; halaman ini berisi dokumentasi API.",
   7: "Integrasi REST API dengan MongoDB Atlas (Mongoose): data permanen, validasi schema, dan error handling. Halaman ini berisi dokumentasi, demo, dan bukti pengujian.",
   8: "UTS: aplikasi web full-stack NADFLIX (React + Express + MongoDB Atlas). Halaman ini menampilkan link aplikasi yang sudah di-deploy ke Vercel dan hasil praktikum.",
-  9: "Aplikasi desktop JavaFX \"Halo, JavaFX!\": Stage-Scene-Node, layout VBox, event handler, dan validasi input, dengan tampilan brown pastel berfont Lucida. Aplikasi dijalankan lokal; halaman ini berisi replika tampilan dan dokumentasi."
+  9: "Aplikasi desktop JavaFX \"Halo, JavaFX!\": Stage-Scene-Node, layout VBox, event handler, dan validasi input, dengan tampilan brown pastel berfont Lucida. Aplikasi dijalankan lokal; halaman ini berisi replika tampilan dan dokumentasi.",
+  10: "Aplikasi kalkulator JavaFX: layout GridPane, banyak event handler, state operand/operator, dan penanganan pembagian dengan nol, bertema brown pastel. Aplikasi dijalankan lokal; halaman ini berisi replika interaktif dan dokumentasi."
 };
-const PATHS = { 1: "praktikum/pertemuan-1/hello.html", 2: "praktikum/lkp-2a/index.html", 3: "praktikum/lkp-2b/index.html", 4: "praktikum/lkp-3a/index.html", 5: "praktikum/lkp-3b/docs/index.html", 6: "praktikum/lkp-4a/docs/index.html", 7: "praktikum/lkp-4b/docs/index.html", 8: "praktikum/UTS/index.html", 9: "praktikum/lkp-5a/docs/index.html" };
+const PATHS = { 1: "praktikum/pertemuan-1/hello.html", 2: "praktikum/lkp-2a/index.html", 3: "praktikum/lkp-2b/index.html", 4: "praktikum/lkp-3a/index.html", 5: "praktikum/lkp-3b/docs/index.html", 6: "praktikum/lkp-4a/docs/index.html", 7: "praktikum/lkp-4b/docs/index.html", 8: "praktikum/UTS/index.html", 9: "praktikum/lkp-5a/docs/index.html", 10: "praktikum/lkp-5b/docs/index.html" };
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -32,7 +33,7 @@ const load = (k, fb) => { try { const v = JSON.parse(localStorage.getItem(k)); r
 const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { toast("Penyimpanan penuh, coba foto yang lebih kecil."); return false; } };
 
 const defaultWorks = () => TITLES.map((t, i) => {
-  const n = i + 1, ok = n <= 9;
+  const n = i + 1, ok = n <= 10;
   return { num: n, title: t, desc: ok ? DESCS[n] : "Belum dikerjakan.", path: ok ? PATHS[n] : "", status: ok ? "available" : "soon" };
 });
 
