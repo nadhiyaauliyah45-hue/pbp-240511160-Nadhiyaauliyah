@@ -1,0 +1,108 @@
+/* Tema Brown Pastel - Kalkulator (font Lucida) */
+.root {
+    -fx-font-family: "Lucida Sans Unicode", "Lucida Grande", "Lucida Sans", "Lucida Console";
+    -fx-font-size: 14px;
+    -fx-background-color: linear-gradient(to bottom right, #EFE1D1, #D8BFA4);
+}
+
+/* Kartu kalkulator */
+.card {
+    -fx-background-color: #FBF5EC;
+    -fx-background-radius: 30 30 30 8;
+    -fx-border-color: #C9A98A;
+    -fx-border-width: 2;
+    -fx-border-style: dashed;
+    -fx-border-radius: 30 30 30 8;
+    -fx-border-insets: 8;
+    -fx-padding: 26 24 26 24;
+    -fx-effect: dropshadow(gaussian, rgba(107,79,58,0.35), 22, 0.1, 0, 8);
+}
+
+.judul {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #6B4F3A;
+}
+
+.ekspresi {
+    -fx-font-size: 13px;
+    -fx-font-style: italic;
+    -fx-text-fill: #A58468;
+    -fx-padding: 0 14 0 14;
+}
+
+/* Layar hasil */
+.layar {
+    -fx-font-size: 30px;
+    -fx-background-color: #F3E7D8;
+    -fx-background-radius: 20 20 20 6;
+    -fx-border-color: #D4B79A;
+    -fx-border-radius: 20 20 20 6;
+    -fx-text-fill: #5A4130;
+    -fx-padding: 12 16 12 16;
+    -fx-opacity: 1;
+}
+
+.layar:focused {
+    -fx-background-color: #F3E7D8;
+    -fx-border-color: #D4B79A;
+}
+
+.layar-error {
+    -fx-text-fill: #B5543F;
+    -fx-font-size: 22px;
+}
+
+/* Tombol */
+.tombol {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-background-insets: 0;
+    -fx-background-radius: 20 20 20 5;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(107,79,58,0.25), 6, 0.1, 0, 3);
+}
+
+.tombol:hover {
+    -fx-effect: dropshadow(gaussian, rgba(107,79,58,0.45), 10, 0.15, 0, 4);
+}
+
+.tombol:pressed {
+    -fx-effect: dropshadow(gaussian, rgba(107,79,58,0.15), 3, 0.1, 0, 1);
+}
+
+.angka {
+    -fx-background-color: #F3E7D8;
+    -fx-text-fill: #6B4F3A;
+}
+.angka:hover { -fx-background-color: #FFF9F0; }
+.angka:pressed { -fx-background-color: #E6D4BE; }
+
+.fungsi {
+    -fx-background-color: #E3CFB8;
+    -fx-text-fill: #6B4F3A;
+}
+.fungsi:hover { -fx-background-color: #EBD9C4; }
+.fungsi:pressed { -fx-background-color: #D6BEA3; }
+
+.operator {
+    -fx-background-color: linear-gradient(to bottom, #D2B196, #B68D6D);
+    -fx-text-fill: #FFF8EE;
+}
+.operator:hover { -fx-background-color: linear-gradient(to bottom, #DEC0A6, #C09877); }
+.operator:pressed { -fx-background-color: #A67C5B; }
+
+.sama {
+    -fx-background-color: linear-gradient(to bottom, #9C6B4B, #7A4A2B);
+    -fx-text-fill: #FFF8EE;
+    -fx-font-size: 24px;
+}
+.sama:hover { -fx-background-color: linear-gradient(to bottom, #A87656, #86553A); }
+.sama:pressed { -fx-background-color: #6A3F24; }
+
+.hapus {
+    -fx-background-color: linear-gradient(to bottom, #D99A86, #C07860);
+    -fx-text-fill: #FFF8EE;
+}
+.hapus:hover { -fx-background-color: linear-gradient(to bottom, #E2A593, #C98570); }
+.hapus:pressed { -fx-background-color: #B0654E; }

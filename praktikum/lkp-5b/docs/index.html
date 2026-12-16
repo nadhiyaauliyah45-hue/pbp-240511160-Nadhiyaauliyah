@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dokumentasi Kalkulator JavaFX - LKP 5B</title>
+  <style>
+    :root { --bg:#FBF3EA; --beige:#EBD2B6; --soft:#D2A67C; --coffee:#A8693F; --dark:#7A4A2B; --darker:#5E3620; --text:#4A2C1A; --white:#FFFCF8; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding: 28px 18px 60px; }
+    main { max-width: 860px; margin: 0 auto; }
+    h1 { font-family: Georgia, serif; color: var(--darker); font-size: clamp(1.6rem, 5vw, 2.2rem); }
+    .sub { color: var(--coffee); font-weight: 600; margin-bottom: 18px; }
+    .info { background: var(--white); border: 1px solid var(--beige); border-radius: 18px; padding: 16px 20px; margin-bottom: 22px; box-shadow: 0 6px 18px rgba(122,74,43,.08); }
+    .info code, p code, td code { background: var(--beige); padding: 2px 8px; border-radius: 8px; font-size: .88em; }
+    h2 { font-family: Georgia, serif; color: var(--dark); margin: 28px 0 12px; }
+    pre { background: #3F2A1E; color: #F8E7D3; padding: 12px 14px; border-radius: 12px; overflow-x: auto; font-size: .85rem; margin-top: 8px; }
+    table { width: 100%; border-collapse: collapse; background: var(--white); border-radius: 14px; overflow: hidden; }
+    th, td { padding: 9px 14px; text-align: left; border-bottom: 1px solid var(--beige); font-size: .92rem; vertical-align: top; }
+    th { background: var(--beige); }
+    .cat { margin-top: 24px; font-size: .88rem; color: var(--coffee); }
+    /* ===== Replika tampilan kalkulator JavaFX (mengikuti style.css) ===== */
+    .stage { background: var(--white); border: 1px solid var(--beige); border-radius: 18px; padding: 16px; box-shadow: 0 6px 18px rgba(122,74,43,.08); }
+    .winbar { display: flex; align-items: center; gap: 6px; font-size: .8rem; color: var(--coffee); padding: 0 4px 10px; }
+    .winbar i { width: 10px; height: 10px; border-radius: 50%; background: var(--soft); display: inline-block; }
+    .winbar span { margin-left: 8px; font-weight: 700; }
+    .jfx { display: flex; align-items: center; justify-content: center; padding: 20px; border-radius: 10px; background: linear-gradient(to bottom right, #EFE1D1, #D8BFA4); }
+    .card { width: 100%; max-width: 360px; background: #FBF5EC; border-radius: 30px 30px 30px 8px; padding: 26px 24px; position: relative; box-shadow: 0 8px 22px rgba(107,79,58,.35); display: flex; flex-direction: column; gap: 10px; }
+    .card::before { content: ""; position: absolute; inset: 8px; border: 2px dashed #C9A98A; border-radius: 30px 30px 30px 8px; pointer-events: none; }
+    .judul { font-size: 20px; font-weight: bold; color: #6B4F3A; text-align: center; }
+    .ekspresi { font-size: 13px; font-style: italic; color: #A58468; text-align: right; padding: 0 14px; min-height: 20px; }
+    .layar { background: #F3E7D8; border: 1px solid #D4B79A; border-radius: 20px 20px 20px 6px; color: #5A4130; font-size: 30px; text-align: right; padding: 12px 16px; min-height: 62px; overflow: hidden; white-space: nowrap; }
+    .layar.err { color: #B5543F; font-size: 22px; line-height: 38px; }
+    .layar.fade { animation: fade .22s ease; }
+    @keyframes fade { from { opacity: .35; } to { opacity: 1; } }
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 60px; gap: 8px; }
+    .grid button { font: inherit; font-size: 18px; font-weight: bold; border: 0; cursor: pointer; border-radius: 20px 20px 20px 5px; box-shadow: 0 3px 6px rgba(107,79,58,.25); transition: transform .1s, box-shadow .15s, background .15s; }
+    .grid button:hover { box-shadow: 0 4px 10px rgba(107,79,58,.45); }
+    .grid button:active { transform: scale(.93); }
+    .angka { background: #F3E7D8; color: #6B4F3A; } .angka:hover { background: #FFF9F0; }
+    .fungsi { background: #E3CFB8; color: #6B4F3A; } .fungsi:hover { background: #EBD9C4; }
+    .operator { background: linear-gradient(to bottom, #D2B196, #B68D6D); color: #FFF8EE; } .operator:hover { background: linear-gradient(to bottom, #DEC0A6, #C09877); }
+    .sama { background: linear-gradient(to bottom, #9C6B4B, #7A4A2B); color: #FFF8EE; font-size: 24px !important; grid-row: span 2; } .sama:hover { background: linear-gradient(to bottom, #A87656, #86553A); }
+    .hapus { background: linear-gradient(to bottom, #D99A86, #C07860); color: #FFF8EE; } .hapus:hover { background: linear-gradient(to bottom, #E2A593, #C98570); }
+    .nol { grid-column: span 2; }
+    .note { margin-top: 10px; font-size: .85rem; color: var(--coffee); }
+
+    /* ===== Tangkapan layar ===== */
+    .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+    figure { background: var(--white); border: 1px solid var(--beige); border-radius: 18px; padding: 12px; box-shadow: 0 6px 18px rgba(122,74,43,.08); }
+    figure img { width: 100%; border-radius: 10px; display: block; }
+    figcaption { margin-top: 8px; font-size: .85rem; color: var(--coffee); font-weight: 700; text-align: center; }
+    .kosong { border: 2px dashed var(--soft); border-radius: 10px; padding: 34px 12px; text-align: center; color: var(--coffee); font-size: .85rem; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Kalkulator JavaFX</h1>
+  <p class="sub">LKP 5B &middot; Pertemuan 10 &middot; Nadhiya Auliyah Ramadhani (240511160)</p>
+
+  <div class="info">
+    Ini adalah aplikasi <b>desktop</b> JavaFX, jalankan di komputer lokal dengan <code>mvn clean javafx:run</code> pada folder <code>praktikum/lkp-5b</code> (butuh JDK 21 dan Maven).
+    GitHub Pages hanya menampilkan halaman statis, sehingga halaman ini berisi dokumentasi, replika tampilan, dan tangkapan layar hasil praktikum.
+  </div>
+
+  <h2>Pratinjau Tampilan</h2>
+  <div class="stage">
+    <div class="winbar"><i></i><i></i><i></i><span>Kalkulator JavaFX</span></div>
+    <div class="jfx">
+      <div class="card">
+        <div class="judul">&#9749; Kalkulator Kopi</div>
+        <div class="ekspresi" id="ekspresi">&nbsp;</div>
+        <div class="layar" id="layar" role="status" aria-live="polite">0</div>
+        <div class="grid" id="grid"></div>
+      </div>
+    </div>
+  </div>
+  <p class="note">Replika HTML dengan warna, font, dan logika yang sama dengan <code>KalkulatorLogic.java</code> dan <code>style.css</code>. Coba: <code>12 + 8 =</code>, <code>7 &divide; 0 =</code>, <code>3.5 &times; 2 =</code>, lalu <code>C</code>.</p>
+
+  <h2>Tangkapan Layar Aplikasi Asli</h2>
+  <div class="shots">
+    <figure><img src="img/tampilan-awal.png" alt="Tampilan awal kalkulator" onerror="gagal(this)"><figcaption>Tampilan awal</figcaption></figure>
+    <figure><img src="img/12-tambah-8.png" alt="Hasil 12 + 8" onerror="gagal(this)"><figcaption>12 + 8 = 20</figcaption></figure>
+    <figure><img src="img/bagi-nol.png" alt="Hasil 7 dibagi 0" onerror="gagal(this)"><figcaption>7 &divide; 0 = error</figcaption></figure>
+    <figure><img src="img/desimal.png" alt="Hasil 3.5 kali 2" onerror="gagal(this)"><figcaption>3.5 &times; 2 = 7</figcaption></figure>
+    <figure><img src="img/reset-c.png" alt="Hasil tombol C" onerror="gagal(this)"><figcaption>Tombol C (reset)</figcaption></figure>
+  </div>
+  <p class="note">Simpan tangkapan layar di <code>docs/img/</code> dengan nama <code>tampilan-awal.png</code>, <code>12-tambah-8.png</code>, <code>bagi-nol.png</code>, <code>desimal.png</code>, dan <code>reset-c.png</code>; gambar akan tampil otomatis.</p>
+
+  <h2>Skenario Pengujian</h2>
+  <table>
+    <tr><th>No</th><th>Skenario</th><th>Masukan</th><th>Hasil</th></tr>
+    <tr><td>1</td><td>Penjumlahan</td><td><code>12 + 8 =</code></td><td>20</td></tr>
+    <tr><td>2</td><td>Pembagian dengan nol</td><td><code>7 &divide; 0 =</code></td><td>&ldquo;Error: div by 0&rdquo; (tidak crash)</td></tr>
+    <tr><td>3</td><td>Desimal</td><td><code>3.5 &times; 2 =</code></td><td>7</td></tr>
+    <tr><td>4</td><td>Reset</td><td><code>C</code></td><td>Layar kembali ke 0</td></tr>
+  </table>
+
+  <h2>Struktur Aplikasi</h2>
+  <table>
+    <tr><th>Berkas</th><th>Fungsi</th></tr>
+    <tr><td><code>pom.xml</code></td><td>Dependensi <code>javafx-controls</code> 21 dan <code>javafx-maven-plugin</code></td></tr>
+    <tr><td><code>KalkulatorLogic.java</code></td><td>State (<code>operand1</code>, <code>operator</code>, <code>newNumber</code>) dan seluruh perhitungan, tanpa JavaFX</td></tr>
+    <tr><td><code>MainApp.java</code></td><td>Stage, Scene, GridPane tombol, dan event handler tiap tombol</td></tr>
+    <tr><td><code>style.css</code></td><td>Tema brown pastel, font Lucida, dan warna per jenis tombol</td></tr>
+  </table>
+
+  <h2>Cara Menjalankan</h2>
+  <pre>cd praktikum/lkp-5b
+mvn clean javafx:run</pre>
+
+  <p class="cat">Replika pada halaman ini disusun dari logika kode pada <code>KalkulatorLogic.java</code>. Hasil pengujian yang sebenarnya didokumentasikan pada laporan praktikum.</p>
+</main>
+<script>
+  function gagal(img) {
+    var d = document.createElement('div');
+    d.className = 'kosong';
+    d.textContent = 'Tangkapan layar belum ditambahkan';
+    img.replaceWith(d);
+  }
+
+  /* Port dari KalkulatorLogic.java */
+  var K = (function () {
+    var operand1 = 0, operator = '', newNumber = true, error = false, layar = '0', ekspresi = '';
+    function fmt(n) {
+      var s = (Math.round(n * 1e10) / 1e10);
+      if (Math.abs(s) >= 1e21) return String(s);
+      s = s.toFixed(10).replace(/\.?0+$/, '');
+      return (s === '' || s === '-0') ? '0' : s;
+    }
+    function reset() { layar = '0'; ekspresi = ''; operand1 = 0; operator = ''; newNumber = true; error = false; }
+    function err(p) { layar = p; error = true; operator = ''; newNumber = true; return false; }
+    function hitung(a, b) {
+      var h;
+      if (operator === '+') h = a + b;
+      else if (operator === '-') h = a - b;
+      else if (operator === '\u00d7') h = a * b;
+      else if (operator === '\u00f7') { if (b === 0) return err('Error: div by 0'); h = a / b; }
+      else return false;
+      if (!isFinite(h)) return err('Error: overflow');
+      layar = fmt(h); operand1 = h; newNumber = true; return true;
+    }
+    function tekan(l) {
+      if (error) { reset(); if (l === 'C') return; }
+      if (l === 'C') reset();
+      else if (l === '\u00b1') { var v = parseFloat(layar); if (v !== 0) layar = fmt(-v); }
+      else if ('+-\u00d7\u00f7'.indexOf(l) >= 0) {
+        if (operator && !newNumber) { if (!hitung(operand1, parseFloat(layar))) return; }
+        else if (!operator) operand1 = parseFloat(layar);
+        operator = l; newNumber = true; ekspresi = fmt(operand1) + ' ' + l;
+      } else if (l === '=') {
+        if (!operator) return;
+        var b = parseFloat(layar), t = fmt(operand1) + ' ' + operator + ' ' + fmt(b) + ' =';
+        if (hitung(operand1, b)) { ekspresi = t; operator = ''; }
+      } else if (l === '.') {
+        if (newNumber) { layar = '0.'; newNumber = false; }
+        else if (layar.indexOf('.') < 0) layar += '.';
+      } else {
+        if (newNumber || layar === '0') { layar = l; newNumber = false; }
+        else if (layar.replace('-', '').replace('.', '').length < 15) layar += l;
+      }
+    }
+    return { tekan: tekan, layar: function () { return layar; }, ekspresi: function () { return ekspresi; }, error: function () { return error; } };
+  })();
+
+  (function () {
+    var TOMBOL = [['C', '\u00b1', '\u00f7', '\u00d7'], ['7', '8', '9', '-'], ['4', '5', '6', '+'], ['1', '2', '3', '='], ['0', '', '.', '']];
+    var grid = document.getElementById('grid'), layar = document.getElementById('layar'), eks = document.getElementById('ekspresi');
+    function jenis(l) { return l === 'C' ? 'hapus' : l === '=' ? 'sama' : l === '\u00b1' ? 'fungsi' : '+-\u00d7\u00f7'.indexOf(l) >= 0 ? 'operator' : 'angka'; }
+    function render() {
+      layar.textContent = K.layar();
+      eks.innerHTML = K.ekspresi() ? '' : '&nbsp;';
+      if (K.ekspresi()) eks.textContent = K.ekspresi();
+      layar.classList.toggle('err', K.error());
+      layar.classList.remove('fade'); void layar.offsetWidth; layar.classList.add('fade');
+    }
+    TOMBOL.forEach(function (baris, r) {
+      baris.forEach(function (l, c) {
+        if (!l) return;
+        var b = document.createElement('button');
+        b.type = 'button'; b.textContent = l; b.className = jenis(l) + (l === '0' ? ' nol' : '');
+        b.setAttribute('data-k', l);
+        b.addEventListener('click', function () { K.tekan(l); render(); });
+        b.style.gridColumn = (c + 1) + (l === '0' ? ' / span 2' : '');
+        b.style.gridRow = (r + 1) + (l === '=' ? ' / span 2' : '');
+        grid.appendChild(b);
+      });
+    });
+  })();
+</script>
+</body>
+</html>
