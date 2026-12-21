@@ -1,6 +1,6 @@
-# LKP 5B - Kalkulator JavaFX
+# LKP 5B - Kalkulator JavaFX & C# WPF
 
-Aplikasi kalkulator desktop JavaFX dengan layout **GridPane**, banyak *event handler*, dan state (`operand1`, `operator`, `newNumber`). Tampilan bertema **brown pastel** dengan font **Lucida**.
+Aplikasi kalkulator desktop dalam dua versi: **JavaFX** (folder ini) dan **C# WPF** (`csharp/Lpk5bWpf/`), tampilannya sama. Versi JavaFX dengan layout **GridPane**, banyak *event handler*, dan state (`operand1`, `operator`, `newNumber`). Tampilan bertema **brown pastel** dengan font **Lucida**.
 
 Nadhiya Auliyah Ramadhani - 240511160 - TI24D - Pemrograman Berbasis Platform (Pertemuan 10)
 
@@ -9,6 +9,13 @@ Butuh **JDK 21** dan **Maven**.
 ```bash
 cd praktikum/lkp-5b
 mvn clean javafx:run
+```
+
+## Menjalankan versi C# (WPF)
+Butuh **.NET SDK 8** dan Windows.
+```bash
+cd praktikum/lkp-5b/csharp/Lpk5bWpf
+dotnet run
 ```
 
 ## Struktur
@@ -20,6 +27,10 @@ lkp-5b/
 ├── src/main/resources/com/umc/style.css           # tema brown pastel, font Lucida
 ├── docs/index.html                                # halaman dokumentasi statis (tampil di portal)
 ├── docs/img/                                      # tangkapan layar aplikasi asli
+├── csharp/Lpk5bWpf/                               # versi C# WPF (.NET 8)
+│   ├── Lpk5bWpf.csproj, App.xaml, MainWindow.xaml
+│   ├── KalkulatorLogic.cs                         # logika sama dengan versi JavaFX
+│   └── MainWindow.xaml.cs                         # satu handler Tombol_Click
 └── README.md
 ```
 
@@ -41,3 +52,4 @@ lkp-5b/
 ## Catatan
 - Aplikasi desktop tidak dapat dijalankan di GitHub Pages, sehingga portal menampilkan `docs/index.html` (replika tampilan + tangkapan layar).
 - Tambahkan tangkapan layar asli ke `docs/img/`: `tampilan-awal.png`, `12-tambah-8.png`, `bagi-nol.png`, `desimal.png`, `reset-c.png`.
+- Tangkapan layar versi WPF: `wpf-tampilan-awal.png`, `wpf-12-tambah-8.png`, `wpf-bagi-nol.png`, `wpf-desimal.png`, `wpf-reset-c.png`.

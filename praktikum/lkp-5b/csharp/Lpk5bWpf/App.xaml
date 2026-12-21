@@ -1,0 +1,110 @@
+<Application x:Class="Lpk5bWpf.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+
+        <!-- Palet brown pastel (sama dengan style.css versi JavaFX) -->
+        <FontFamily x:Key="FontLucida">Lucida Sans Unicode, Lucida Grande, Lucida Sans, Segoe UI</FontFamily>
+
+        <SolidColorBrush x:Key="TeksCoklat" Color="#6B4F3A"/>
+        <SolidColorBrush x:Key="TeksSama" Color="#FFF8EE"/>
+
+        <DropShadowEffect x:Key="BayangTombol" Color="#8C6446" Opacity="0.28"
+                          BlurRadius="8" ShadowDepth="3" Direction="270"/>
+
+        <!-- Gaya dasar tombol: sudut membulat tidak simetris, efek tekan & hover -->
+        <Style x:Key="TombolDasar" TargetType="Button">
+            <Setter Property="Width" Value="70"/>
+            <Setter Property="Height" Value="60"/>
+            <Setter Property="Margin" Value="4"/>
+            <Setter Property="FontFamily" Value="{StaticResource FontLucida}"/>
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="{StaticResource TeksCoklat}"/>
+            <Setter Property="Background" Value="#F3E7D8"/>
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
+            <Setter Property="RenderTransform">
+                <Setter.Value>
+                    <ScaleTransform ScaleX="1" ScaleY="1"/>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Effect" Value="{StaticResource BayangTombol}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Badan"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="20,20,20,5">
+                            <Grid>
+                                <Border x:Name="Sorot" Background="White" Opacity="0"
+                                        CornerRadius="20,20,20,5"/>
+                                <ContentPresenter HorizontalAlignment="Center"
+                                                  VerticalAlignment="Center"/>
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Sorot" Property="Opacity" Value="0.22"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="RenderTransform">
+                                    <Setter.Value>
+                                        <ScaleTransform ScaleX="0.93" ScaleY="0.93"/>
+                                    </Setter.Value>
+                                </Setter>
+                                <Setter TargetName="Sorot" Property="Opacity" Value="0.1"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="Angka" TargetType="Button" BasedOn="{StaticResource TombolDasar}"/>
+
+        <Style x:Key="Fungsi" TargetType="Button" BasedOn="{StaticResource TombolDasar}">
+            <Setter Property="Background" Value="#E3CFB8"/>
+        </Style>
+
+        <Style x:Key="Operator" TargetType="Button" BasedOn="{StaticResource TombolDasar}">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background">
+                <Setter.Value>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#D2B196" Offset="0"/>
+                        <GradientStop Color="#B68D6D" Offset="1"/>
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="Sama" TargetType="Button" BasedOn="{StaticResource TombolDasar}">
+            <Setter Property="Foreground" Value="{StaticResource TeksSama}"/>
+            <Setter Property="FontSize" Value="26"/>
+            <Setter Property="Background">
+                <Setter.Value>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#9C6B4B" Offset="0"/>
+                        <GradientStop Color="#7A4A2B" Offset="1"/>
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="Hapus" TargetType="Button" BasedOn="{StaticResource TombolDasar}">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background">
+                <Setter.Value>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#D99A86" Offset="0"/>
+                        <GradientStop Color="#C07860" Offset="1"/>
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+    </Application.Resources>
+</Application>

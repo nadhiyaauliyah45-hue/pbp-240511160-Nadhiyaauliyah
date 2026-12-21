@@ -87,6 +87,16 @@
   </div>
   <p class="note">Simpan tangkapan layar di <code>docs/img/</code> dengan nama <code>tampilan-awal.png</code>, <code>12-tambah-8.png</code>, <code>bagi-nol.png</code>, <code>desimal.png</code>, dan <code>reset-c.png</code>; gambar akan tampil otomatis.</p>
 
+  <h2>Tangkapan Layar Versi C# (WPF)</h2>
+  <div class="shots">
+    <figure><img src="img/wpf-tampilan-awal.png" alt="Tampilan awal WPF" onerror="gagal(this)"><figcaption>WPF: tampilan awal</figcaption></figure>
+    <figure><img src="img/wpf-12-tambah-8.png" alt="WPF 12 + 8" onerror="gagal(this)"><figcaption>WPF: 12 + 8 = 20</figcaption></figure>
+    <figure><img src="img/wpf-bagi-nol.png" alt="WPF 7 dibagi 0" onerror="gagal(this)"><figcaption>WPF: 7 &divide; 0 = error</figcaption></figure>
+    <figure><img src="img/wpf-desimal.png" alt="WPF 3.5 kali 2" onerror="gagal(this)"><figcaption>WPF: 3.5 &times; 2 = 7</figcaption></figure>
+    <figure><img src="img/wpf-reset-c.png" alt="WPF tombol C" onerror="gagal(this)"><figcaption>WPF: tombol C</figcaption></figure>
+  </div>
+  <p class="note">Versi C# berada di <code>csharp/Lpk5bWpf/</code> dengan tampilan yang sama (brown pastel, Lucida). Simpan tangkapan layarnya di <code>docs/img/</code> dengan awalan <code>wpf-</code>.</p>
+
   <h2>Skenario Pengujian</h2>
   <table>
     <tr><th>No</th><th>Skenario</th><th>Masukan</th><th>Hasil</th></tr>
@@ -108,6 +118,18 @@
   <h2>Cara Menjalankan</h2>
   <pre>cd praktikum/lkp-5b
 mvn clean javafx:run</pre>
+
+  <h2>Cara Menjalankan Versi C# (WPF)</h2>
+  <pre>cd praktikum/lkp-5b/csharp/Lpk5bWpf
+dotnet run</pre>
+  <table>
+    <tr><th>Berkas C#</th><th>Fungsi</th></tr>
+    <tr><td><code>Lpk5bWpf.csproj</code></td><td>Proyek .NET 8 WPF (<code>net8.0-windows</code>)</td></tr>
+    <tr><td><code>KalkulatorLogic.cs</code></td><td>State dan perhitungan, sama dengan versi JavaFX</td></tr>
+    <tr><td><code>App.xaml</code></td><td>Palet warna, font Lucida, dan gaya tombol (ControlTemplate)</td></tr>
+    <tr><td><code>MainWindow.xaml</code></td><td>Kartu, layar, dan Grid 4&times;5 tombol</td></tr>
+    <tr><td><code>MainWindow.xaml.cs</code></td><td>Satu handler <code>Tombol_Click</code> untuk semua tombol</td></tr>
+  </table>
 
   <p class="cat">Replika pada halaman ini disusun dari logika kode pada <code>KalkulatorLogic.java</code>. Hasil pengujian yang sebenarnya didokumentasikan pada laporan praktikum.</p>
 </main>

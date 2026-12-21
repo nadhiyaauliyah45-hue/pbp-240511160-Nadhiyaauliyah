@@ -3,7 +3,10 @@ package com.umc;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
-
+/**
+ * Logika kalkulator (tanpa JavaFX) sehingga mudah diuji.
+ * State: operand1, operator, newNumber (sesuai LKP 5B) + flag error.
+ */
 public class KalkulatorLogic {
 
     public static final String PESAN_DIV_NOL = "Error: div by 0";
