@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dokumentasi Form Produk Flutter - LKP 6A</title>
+  <style>
+    :root { --bg:#FBF3EA; --beige:#EBD2B6; --soft:#D2A67C; --coffee:#A8693F; --dark:#7A4A2B; --darker:#5E3620; --text:#4A2C1A; --white:#FFFCF8; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding: 28px 18px 60px; }
+    main { max-width: 860px; margin: 0 auto; }
+    h1 { font-family: Georgia, serif; color: var(--darker); font-size: clamp(1.6rem, 5vw, 2.2rem); }
+    .sub { color: var(--coffee); font-weight: 600; margin-bottom: 18px; }
+    .info { background: var(--white); border: 1px solid var(--beige); border-radius: 18px; padding: 16px 20px; margin-bottom: 22px; box-shadow: 0 6px 18px rgba(122,74,43,.08); }
+    .info code, p code, td code { background: var(--beige); padding: 2px 8px; border-radius: 8px; font-size: .88em; }
+    h2 { font-family: Georgia, serif; color: var(--dark); margin: 28px 0 12px; }
+    pre { background: #3F2A1E; color: #F8E7D3; padding: 12px 14px; border-radius: 12px; overflow-x: auto; font-size: .85rem; margin-top: 8px; }
+    table { width: 100%; border-collapse: collapse; background: var(--white); border-radius: 14px; overflow: hidden; }
+    th, td { padding: 9px 14px; text-align: left; border-bottom: 1px solid var(--beige); font-size: .92rem; vertical-align: top; }
+    th { background: var(--beige); }
+    .cat { margin-top: 24px; font-size: .88rem; color: var(--coffee); }
+
+    /* ===== Replika tampilan Flutter (mobile mockup) ===== */
+    .stage { background: var(--white); border: 1px solid var(--beige); border-radius: 18px; padding: 16px; box-shadow: 0 6px 18px rgba(122,74,43,.08); }
+    .winbar { display: flex; align-items: center; gap: 6px; font-size: .8rem; color: var(--coffee); padding: 0 4px 10px; }
+    .winbar i { width: 10px; height: 10px; border-radius: 50%; background: var(--soft); display: inline-block; }
+    .winbar span { margin-left: 8px; font-weight: 700; }
+    .phone {
+      max-width: 360px; margin: 0 auto;
+      background: #1a1a1a; border-radius: 36px; padding: 14px;
+      box-shadow: 0 10px 30px rgba(94,54,32,.25);
+    }
+    .screen {
+      background: var(--bg); border-radius: 24px; overflow: hidden;
+      min-height: 560px; display: flex; flex-direction: column;
+      font-family: 'Poppins', 'Segoe UI', sans-serif;
+    }
+    .notch {
+      height: 22px; background: #1a1a1a;
+      border-radius: 0 0 14px 14px; margin: 0 auto; width: 40%;
+    }
+    .appbar {
+      background: var(--dark); color: var(--white);
+      padding: 14px 18px; display: flex; align-items: center; justify-content: space-between;
+      font-weight: 600; font-size: 1.05rem;
+    }
+    .appbar button {
+      background: transparent; border: 0; color: var(--white);
+      font-size: 1.4rem; cursor: pointer; line-height: 1;
+      width: 34px; height: 34px; border-radius: 50%;
+      transition: background .15s;
+    }
+    .appbar button:hover { background: rgba(255,255,255,.15); }
+    .appbar .back { font-size: 1.2rem; }
+    .body { flex: 1; padding: 14px; overflow-y: auto; }
+
+    /* Daftar produk */
+    .card-produk {
+      background: var(--white); border-radius: 14px; padding: 14px 16px;
+      margin-bottom: 10px; cursor: pointer;
+      box-shadow: 0 2px 6px rgba(122,74,43,.12);
+      border-left: 4px solid var(--coffee);
+      transition: transform .12s, box-shadow .15s;
+    }
+    .card-produk:hover { transform: translateX(3px); box-shadow: 0 4px 12px rgba(122,74,43,.2); }
+    .card-produk .nama { font-weight: 600; color: var(--darker); font-size: 1rem; }
+    .card-produk .kode { font-size: .78rem; color: var(--coffee); margin-top: 2px; }
+    .card-produk .harga { font-size: .95rem; color: var(--dark); margin-top: 6px; font-weight: 600; }
+
+    /* Form */
+    .form-grup { margin-bottom: 14px; }
+    .form-grup label { display: block; font-size: .82rem; color: var(--coffee); margin-bottom: 4px; font-weight: 600; }
+    .form-grup input {
+      width: 100%; padding: 10px 12px; border: 1.5px solid var(--beige);
+      border-radius: 10px; background: var(--white); font: inherit;
+      color: var(--text); outline: none; transition: border .15s;
+    }
+    .form-grup input:focus { border-color: var(--coffee); }
+    .tombol-aksi {
+      width: 100%; padding: 12px; border: 0; border-radius: 12px;
+      background: var(--dark); color: var(--white); font-weight: 600;
+      cursor: pointer; font: inherit; font-size: .95rem;
+      transition: background .15s;
+    }
+    .tombol-aksi:hover { background: var(--darker); }
+
+    /* Detail */
+    .detail-judul { font-size: 1.3rem; color: var(--darker); font-weight: 700; margin-bottom: 14px; }
+    .detail-baris { background: var(--white); padding: 12px 14px; border-radius: 10px; margin-bottom: 8px; }
+    .detail-baris .lbl { font-size: .78rem; color: var(--coffee); font-weight: 600; }
+    .detail-baris .val { font-size: 1rem; color: var(--text); margin-top: 2px; }
+
+    /* Halaman tersembunyi */
+    .halaman { display: none; animation: slideIn .25s ease; }
+    .halaman.aktif { display: flex; flex-direction: column; flex: 1; }
+    @keyframes slideIn { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: translateX(0); } }
+
+    .kosong-msg { text-align: center; color: var(--coffee); padding: 30px 14px; font-style: italic; }
+
+    /* ===== Tangkapan layar ===== */
+    .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+    figure { background: var(--white); border: 1px solid var(--beige); border-radius: 18px; padding: 12px; box-shadow: 0 6px 18px rgba(122,74,43,.08); }
+    figure img { width: 100%; border-radius: 10px; display: block; }
+    figcaption { margin-top: 8px; font-size: .85rem; color: var(--coffee); font-weight: 700; text-align: center; }
+    .kosong { border: 2px dashed var(--soft); border-radius: 10px; padding: 34px 12px; text-align: center; color: var(--coffee); font-size: .85rem; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Form Produk Flutter</h1>
+  <p class="sub">LKP 6A &middot; Pertemuan 11 &middot; Nadhiya Auliyah Ramadhani (240511160)</p>
+
+  <div class="info">
+    Ini adalah aplikasi <b>mobile</b> Flutter, jalankan di emulator atau HP Android dengan perintah <code>flutter run</code> pada folder <code>praktikum/lkp-6a</code> (butuh Flutter SDK 3.50.4+).
+    GitHub Pages hanya menampilkan halaman statis, sehingga halaman ini berisi dokumentasi, replika tampilan, dan tangkapan layar hasil praktikum.
+  </div>
+
+  <h2>Pratinjau Tampilan</h2>
+  <div class="stage">
+    <div class="winbar"><i></i><i></i><i></i><span>Vivo Y100 &middot; lkp_6a</span></div>
+    <div class="phone">
+      <div class="screen">
+        <div class="notch"></div>
+
+        <!-- Halaman Daftar -->
+        <div class="halaman aktif" id="hal-daftar">
+          <div class="appbar">
+            <span>Data Produk</span>
+            <button id="btn-tambah" title="Tambah produk">+</button>
+          </div>
+          <div class="body" id="daftar-isi"></div>
+        </div>
+
+        <!-- Halaman Form -->
+        <div class="halaman" id="hal-form">
+          <div class="appbar">
+            <button class="back" id="btn-batal" title="Batal">&larr;</button>
+            <span>Form Produk</span>
+            <span style="width:34px"></span>
+          </div>
+          <div class="body">
+            <div class="form-grup">
+              <label>Kode Produk</label>
+              <input type="text" id="inp-kode" placeholder="Contoh: P001">
+            </div>
+            <div class="form-grup">
+              <label>Nama Produk</label>
+              <input type="text" id="inp-nama" placeholder="Contoh: Laptop Victus">
+            </div>
+            <div class="form-grup">
+              <label>Harga</label>
+              <input type="text" id="inp-harga" inputmode="numeric" placeholder="Contoh: 15000000">
+            </div>
+            <button class="tombol-aksi" id="btn-simpan">Simpan</button>
+          </div>
+        </div>
+
+        <!-- Halaman Detail -->
+        <div class="halaman" id="hal-detail">
+          <div class="appbar">
+            <button class="back" id="btn-kembali" title="Kembali">&larr;</button>
+            <span>Detail Produk</span>
+            <span style="width:34px"></span>
+          </div>
+          <div class="body">
+            <div class="detail-judul" id="det-nama">-</div>
+            <div class="detail-baris"><div class="lbl">Kode Produk</div><div class="val" id="det-kode">-</div></div>
+            <div class="detail-baris"><div class="lbl">Harga</div><div class="val" id="det-harga">-</div></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <p class="note" style="margin-top:10px; font-size:.85rem; color:var(--coffee);">Replika HTML dengan warna, font, dan logika yang sama dengan <code>produk_page.dart</code>, <code>produk_form.dart</code>, dan <code>produk_detail.dart</code>. Coba: tekan <b>+</b>, isi form lalu <b>Simpan</b>, atau klik salah satu kartu untuk lihat detail.</p>
+
+  <h2>Tangkapan Layar Aplikasi Asli</h2>
+  <div class="shots">
+    <figure><img src="img/01-hello-world.png" alt="Hello World" onerror="gagal(this)"><figcaption>Gambar 1 &middot; Hello World</figcaption></figure>
+    <figure><img src="img/05-daftar-produk.png" alt="Daftar Produk" onerror="gagal(this)"><figcaption>Gambar 5 &middot; Daftar Produk</figcaption></figure>
+    <figure><img src="img/06-form-produk.png" alt="Form Produk" onerror="gagal(this)"><figcaption>Gambar 6 &middot; Form Produk</figcaption></figure>
+    <figure><img src="img/07-produk-baru.png" alt="Produk Baru" onerror="gagal(this)"><figcaption>Gambar 7 &middot; Produk Baru</figcaption></figure>
+    <figure><img src="img/08-detail-produk.png" alt="Detail Produk" onerror="gagal(this)"><figcaption>Gambar 8 &middot; Detail Produk</figcaption></figure>
+    <figure><img src="img/10-form-kosong.png" alt="Form Kosong" onerror="gagal(this)"><figcaption>Gambar 10 &middot; Form Kosong</figcaption></figure>
+    <figure><img src="img/11-harga-huruf.png" alt="Harga Huruf" onerror="gagal(this)"><figcaption>Gambar 11 &middot; Harga Diisi Huruf</figcaption></figure>
+    <figure><img src="img/12-restart.png" alt="Setelah Restart" onerror="gagal(this)"><figcaption>Gambar 12 &middot; Setelah Restart</figcaption></figure>
+  </div>
+  <p class="note">Simpan tangkapan layar di <code>docs/img/</code> dengan nama sesuai nama file di atas; gambar akan tampil otomatis. Jika belum ada, placeholder akan muncul.</p>
+
+  <h2>Skenario Pengujian</h2>
+  <table>
+    <tr><th>No</th><th>Skenario</th><th>Masukan / Aksi</th><th>Hasil</th></tr>
+    <tr><td>1</td><td>Menjalankan aplikasi</td><td>Buka aplikasi, tekan <b>Lihat Produk</b></td><td>Daftar Kulkas, TV, Mesin Cuci tampil</td></tr>
+    <tr><td>2</td><td>Menekan ikon +</td><td>Ketuk tombol <b>+</b></td><td>Form Produk terbuka</td></tr>
+    <tr><td>3</td><td>Mengisi semua data lalu Simpan</td><td>Kode: <code>P004</code>, Nama: <code>Laptop Victus</code>, Harga: <code>15000000</code></td><td>Produk baru muncul di daftar</td></tr>
+    <tr><td>4</td><td>Menyimpan form kosong</td><td>Semua field kosong, tekan <b>Simpan</b></td><td>Muncul &ldquo;Produk Baru&rdquo; dengan harga Rp 0</td></tr>
+    <tr><td>5</td><td>Mengisi harga dengan huruf</td><td>Nama: <code>Mouse</code>, Harga: <code>abc</code></td><td>Tersimpan dengan harga Rp 0</td></tr>
+    <tr><td>6</td><td>Mengetuk kartu produk</td><td>Klik salah satu kartu</td><td>Halaman detail tampil sesuai data</td></tr>
+    <tr><td>7</td><td>Menekan tombol kembali pada form</td><td>Tekan <b>&larr;</b> sebelum Simpan</td><td>Daftar tidak bertambah</td></tr>
+    <tr><td>8</td><td>Memulai ulang aplikasi</td><td>Restart aplikasi</td><td>Produk tambahan hilang (data di memori)</td></tr>
+  </table>
+
+  <h2>Struktur Aplikasi</h2>
+  <table>
+    <tr><th>Berkas</th><th>Fungsi</th></tr>
+    <tr><td><code>pubspec.yaml</code></td><td>Dependensi <code>google_fonts: ^9.0.0</code> dan konfigurasi proyek</td></tr>
+    <tr><td><code>lib/main.dart</code></td><td>Titik masuk aplikasi (<code>main()</code>), memanggil <code>MyApp</code></td></tr>
+    <tr><td><code>lib/tema.dart</code></td><td>Definisi <code>ThemeData</code> warna cokelat & font Poppins</td></tr>
+    <tr><td><code>lib/ui/produk_page.dart</code></td><td>Halaman daftar produk + class <code>ItemProduk</code>, memakai <code>ListView.builder</code> & <code>setState</code></td></tr>
+    <tr><td><code>lib/ui/produk_form.dart</code></td><td>Form tambah produk dengan 3 <code>TextEditingController</code>, mengembalikan data via <code>Navigator.pop</code></td></tr>
+    <tr><td><code>lib/ui/produk_detail.dart</code></td><td>Halaman detail, menerima data via constructor</td></tr>
+  </table>
+
+  <h2>Cara Menjalankan</h2>
+  <pre>cd praktikum/lkp-6a
+flutter pub get
+flutter run</pre>
+  <p style="margin-top:8px; font-size:.9rem;">Perangkat uji: <b>Vivo Y100 (V2327)</b>, Android 12 (API 31). Bisa juga memakai emulator Android Studio.</p>
+
+  <h2>Troubleshooting Penting</h2>
+  <table>
+    <tr><th>Kendala</th><th>Solusi</th></tr>
+    <tr><td>&ldquo;Building with plugins requires symlink support&rdquo;</td><td>Aktifkan <b>Developer Mode</b> di Windows (<code>start ms-settings:developers</code>), lalu <code>flutter pub get</code> ulang.</td></tr>
+    <tr><td>Tema <code>google_fonts</code> 9.0.0 tidak cocok</td><td>Sesuaikan <code>lib/tema.dart</code> agar tidak memakai tema teks bawaan paket yang sudah <em>deprecated</em>.</td></tr>
+    <tr><td>BUILD FAILED: NDK tidak ditemukan</td><td>Instal manual via Android Studio &rarr; SDK Tools &rarr; NDK (Side by side).</td></tr>
+  </table>
+
+  <p class="cat">Replika pada halaman ini disusun dari logika kode pada <code>produk_page.dart</code>, <code>produk_form.dart</code>, dan <code>produk_detail.dart</code>. Hasil pengujian yang sebenarnya didokumentasikan pada laporan praktikum.</p>
+</main>
+
+<script>
+  function gagal(img) {
+    var d = document.createElement('div');
+    d.className = 'kosong';
+    d.textContent = 'Tangkapan layar belum ditambahkan';
+    img.replaceWith(d);
+  }
+
+  /* Port dari produk_page.dart + produk_form.dart */
+  var App = (function () {
+    var daftar = [
+      { kode: 'P001', nama: 'Kulkas',      harga: 2500000 },
+      { kode: 'P002', nama: 'TV',          harga: 4000000 },
+      { kode: 'P003', nama: 'Mesin Cuci',  harga: 3200000 }
+    ];
+    var halamanAktif = 'daftar';
+    var produkDipilih = null;
+
+    function fmtRupiah(n) {
+      return 'Rp ' + Number(n).toLocaleString('id-ID');
+    }
+
+    function pindah(hal) {
+      document.querySelectorAll('.halaman').forEach(function (h) { h.classList.remove('aktif'); });
+      document.getElementById('hal-' + hal).classList.add('aktif');
+      halamanAktif = hal;
+    }
+
+    function renderDaftar() {
+      var el = document.getElementById('daftar-isi');
+      if (daftar.length === 0) {
+        el.innerHTML = '<div class="kosong-msg">Belum ada produk. Tekan + untuk menambah.</div>';
+        return;
+      }
+      el.innerHTML = daftar.map(function (p, i) {
+        return '<div class="card-produk" data-i="' + i + '">' +
+          '<div class="nama">' + p.nama + '</div>' +
+          '<div class="kode">Kode: ' + p.kode + '</div>' +
+          '<div class="harga">' + fmtRupiah(p.harga) + '</div>' +
+        '</div>';
+      }).join('');
+      el.querySelectorAll('.card-produk').forEach(function (c) {
+        c.addEventListener('click', function () {
+          produkDipilih = daftar[parseInt(c.dataset.i, 10)];
+          tampilkanDetail();
+        });
+      });
+    }
+
+    function tampilkanDetail() {
+      if (!produkDipilih) return;
+      document.getElementById('det-nama').textContent = produkDipilih.nama;
+      document.getElementById('det-kode').textContent = produkDipilih.kode;
+      document.getElementById('det-harga').textContent = fmtRupiah(produkDipilih.harga);
+      pindah('detail');
+    }
+
+    function simpanForm() {
+      var kode  = document.getElementById('inp-kode').value.trim();
+      var nama  = document.getElementById('inp-nama').value.trim();
+      var harga = document.getElementById('inp-harga').value.trim();
+
+      // Logika sama dengan int.tryParse(_hargaProdukController.text) ?? 0
+      var h = parseInt(harga, 10);
+      if (isNaN(h)) h = 0;
+
+      daftar.push({
+        kode:  kode  || '-',
+        nama:  nama  || 'Produk Baru',
+        harga: h
+      });
+
+      // Reset form
+      document.getElementById('inp-kode').value = '';
+      document.getElementById('inp-nama').value = '';
+      document.getElementById('inp-harga').value = '';
+
+      renderDaftar();
+      pindah('daftar');
+    }
+
+    function init() {
+      renderDaftar();
+      document.getElementById('btn-tambah').addEventListener('click', function () { pindah('form'); });
+      document.getElementById('btn-batal').addEventListener('click', function () { pindah('daftar'); });
+      document.getElementById('btn-kembali').addEventListener('click', function () { pindah('daftar'); });
+      document.getElementById('btn-simpan').addEventListener('click', simpanForm);
+    }
+
+    return { init: init };
+  })();
+
+  App.init();
+</script>
+</body>
+</html>
